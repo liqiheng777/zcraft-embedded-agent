@@ -1,0 +1,22 @@
+{
+  "platform": "esp_idf",
+  "name": "ESP-IDF",
+  "updated": "2026-12-04",
+  "sources": [
+    { "id": "idf_wifi", "title": "ESP-IDF 编程指南：Wi-Fi 驱动（初始化流程）", "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html" },
+    { "id": "idf_err", "title": "ESP-IDF 编程指南：错误处理（esp_err_t、ESP_ERROR_CHECK）", "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/error-handling.html" },
+    { "id": "idf_rtos", "title": "ESP-IDF 编程指南：FreeRTOS（IDF 版本）与中断分配", "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html" },
+    { "id": "idf_mig5", "title": "ESP-IDF 迁移指南：5.x 外设驱动变化（gptimer、adc_oneshot 等）", "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/migration-guides/release-5.x/5.0/peripherals.html" }
+  ],
+  "rules": [
+    { "id": "IDF-ERR-CHECK", "kind": "hard", "when": "", "text": "返回 esp_err_t 的函数都要检查结果：初始化阶段用 ESP_ERROR_CHECK()，运行中可恢复的错误判断返回值并处理（记录日志、重试或返回错误），不要忽略。", "source": "idf_err" },
+    { "id": "IDF-NVS-BEFORE-WIFI", "kind": "hard", "when": "wifi|wi-fi|esp_wifi|ble|bt_|蓝牙", "text": "Wi-Fi / 蓝牙协议栈依赖 NVS：先 nvs_flash_init()（返回 ESP_ERR_NVS_NO_FREE_PAGES 或 ESP_ERR_NVS_NEW_VERSION_FOUND 时先 nvs_flash_erase() 再初始化），再 esp_netif_init()、esp_event_loop_create_default()，最后 esp_wifi_init()。", "source": "idf_wifi", "check": { "type": "order", "first": "nvs_flash_init", "then": "esp_wifi_init" } },
+    { "id": "IDF-ISR-FROMISR", "kind": "hard", "when": "isr|interrupt|中断|gpio_isr|IRAM_ATTR", "text": "中断处理函数（用 IRAM_ATTR 标记、通过 gpio_isr_handler_add 等注册）里只能用 FreeRTOS 的 ...FromISR 版本 API（xQueueSendFromISR、xSemaphoreGiveFromISR），不能调用 printf / ESP_LOGx、vTaskDelay、malloc 等可能阻塞或耗时的函数；需要切换任务时用 portYIELD_FROM_ISR。", "source": "idf_rtos", "check": { "type": "isr_forbid", "calls": ["printf", "ESP_LOGI", "ESP_LOGW", "ESP_LOGE", "ESP_LOGD", "vTaskDelay", "malloc", "free", "xQueueSend", "xQueueSendToBack", "xSemaphoreGive", "xSemaphoreTake", "xQueueReceive"] } },
+    { "id": "IDF-NO-MIX-TIMERS", "kind": "advice", "when": "timer|定时器|esp_timer", "text": "同一功能只用一种定时机制：高精度周期回调用 esp_timer，任务级定时用 FreeRTOS 软件定时器，不要在同一逻辑里混用两套；esp_timer 回调运行在 esp_timer 任务里，不能长时间阻塞，也不能在回调里删除该定时器。", "source": "idf_rtos" },
+    { "id": "IDF-LEGACY-DRIVERS", "kind": "conditional", "when": "timer_|adc1_|i2c_driver_install|legacy|旧版", "text": "IDF 5.x 起旧版驱动（driver/timer.h、adc1_get_raw 等）已弃用：定时器用 gptimer（driver/gptimer.h），ADC 用 adc_oneshot / adc_continuous，I2C 新工程优先用 i2c_master（5.2+）。目标 IDF 版本不确定时先确认版本。", "source": "idf_mig5", "check": { "type": "deprecated", "calls": ["timer_init", "timer_start", "adc1_get_raw", "adc1_config_width"], "replacement": "gptimer / adc_oneshot（IDF 5.x）", "level": "warning" } },
+    { "id": "IDF-TASK-STACK", "kind": "advice", "when": "xtaskcreate|task|任务", "text": "xTaskCreate 的栈大小在 ESP-IDF 里以字节为单位（与原生 FreeRTOS 的字不同）；用到 printf / 浮点 / 网络时至少给 3072–4096 字节；任务函数不能 return，结束时调用 vTaskDelete(NULL)。", "source": "idf_rtos" },
+    { "id": "IDF-WATCHDOG", "kind": "conditional", "when": "while|循环|watchdog|看门狗|wdt", "text": "任务里的长循环必须让出 CPU（vTaskDelay 或阻塞等待），否则会触发任务看门狗（Task WDT）复位；需要监控自定义任务时用 esp_task_wdt_add / esp_task_wdt_reset。", "source": "idf_rtos" },
+    { "id": "IDF-EVENT-HANDLER", "kind": "conditional", "when": "wifi|event|事件|重连|reconnect", "text": "Wi-Fi 断线重连在 WIFI_EVENT_STA_DISCONNECTED 事件里做，并加退避（重试间隔逐次增大、设上限），不要在事件回调里死循环重试或长时间阻塞事件循环。", "source": "idf_wifi" },
+    { "id": "IDF-DMA-CAPS", "kind": "conditional", "when": "dma|spi|i2s|lcd|缓冲", "text": "给 DMA 用的缓冲区用 heap_caps_malloc(size, MALLOC_CAP_DMA) 分配（或放在内部 RAM 的静态数组），不要用 PSRAM 上的普通 malloc 内存，除非该外设明确支持。", "source": "idf_rtos" }
+  ]
+}

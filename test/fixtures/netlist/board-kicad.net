@@ -1,0 +1,14 @@
+(export (version "E")
+  (design (source "/home/u/board.kicad_sch") (tool "Eeschema 7.0"))
+  (components
+    (comp (ref "U1") (value "STM32F103C8Tx") (footprint "Package_QFP:LQFP-48_7x7mm_P0.5mm"))
+    (comp (ref "J1") (value "OLED") (footprint "Connector:PinHeader_1x04"))
+    (comp (ref "R1") (value "1k") (footprint "Resistor_SMD:R_0603"))
+    (comp (ref "D1") (value "LED") (footprint "LED_SMD:LED_0603")))
+  (nets
+    (net (code "1") (name "GND") (node (ref "U1") (pin "8") (pinfunction "VSSA") (pintype "power_in")) (node (ref "J1") (pin "1") (pintype "passive")) (node (ref "D1") (pin "1") (pinfunction "K") (pintype "passive")))
+    (net (code "2") (name "/OLED_SCL") (node (ref "U1") (pin "42") (pinfunction "PB6") (pintype "bidirectional")) (node (ref "J1") (pin "3") (pintype "passive")))
+    (net (code "3") (name "Net-(U1-PA0)") (node (ref "U1") (pin "10") (pinfunction "PA0") (pintype "bidirectional")) (node (ref "R1") (pin "1") (pintype "passive")))
+    (net (code "4") (name "Net-(D1-A)") (node (ref "R1") (pin "2") (pintype "passive")) (node (ref "D1") (pin "2") (pinfunction "A") (pintype "passive")))
+    (net (code "5") (name "/A") (node (ref "U1") (pin "11") (pinfunction "PA1") (pintype "bidirectional")) (node (ref "U1") (pin "12") (pinfunction "PA2") (pintype "bidirectional"))
+      (node (ref "J1") (pin "4") (pintype "passive")))))

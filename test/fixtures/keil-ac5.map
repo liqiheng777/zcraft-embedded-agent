@@ -1,0 +1,82 @@
+Component: ARM Compiler 5.06 update 7 (build 960) Tool: armlink [4d3601]
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    __main                                   0x080000ed   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    main                                     0x08000a51   Thumb Code   120  main.o(i.main)
+    OLED_ShowString                          0x08000b11   Thumb Code   204  oled.o(i.OLED_ShowString)
+    OLED_F8x16                               0x08001234   Data        1520  oled.o(.constdata)
+    g_frame_buf                              0x20000214   Data        4096  oled.o(.bss)
+    g_rx_buf                                 0x20000014   Data         512  usart.o(.bss)
+    SystemCoreClock                          0x20000000   Data           4  system_stm32f10x.o(.data)
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x080000ed
+
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x0000f400, Max: 0x00010000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Base: 0x08000000, Size: 0x0000f3ec, Max: 0x00010000, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08000000   0x000000ec   Data   RO            3    RESET               startup_stm32f10x_md.o
+
+    Execution Region RW_IRAM1 (Base: 0x20000000, Size: 0x00001618, Max: 0x00005000, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x00000014   Data   RW          232    .data               system_stm32f10x.o
+    0x20000014   0x00000200   Zero   RW          201    .bss                usart.o
+    0x20001218   0x00000200   Zero   RW            1    STACK               startup_stm32f10x_md.o
+
+==============================================================================
+
+Image component sizes
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+       120         10          0          0          0       1500   main.o
+     50850         40       1520          0       4096       6000   oled.o
+       300         12          0          0        512       3000   usart.o
+        36          8        236          0        512        800   startup_stm32f10x_md.o
+       400         30          0         20          0       2000   system_stm32f10x.o
+
+    ----------------------------------------------------------------------
+     51706        100       1756         20       5120      13300   Object Totals
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+      4800         16          0          0          0        400   printfa.o
+    ----------------------------------------------------------------------
+      4800         16          0          0          0        400   Library Totals
+
+==============================================================================
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+
+     56506        116       1756         20       5120      13700   Grand Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                58262 (  56.90kB)
+    Total RW  Size (RW Data + ZI Data)              5140 (   5.02kB)
+    Total ROM Size (Code + RO Data + RW Data)      58282 (  56.92kB)
+
+==============================================================================

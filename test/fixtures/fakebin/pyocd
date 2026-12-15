@@ -1,0 +1,19 @@
+#!/usr/bin/env node
+// 模拟 pyOCD：用于界面测试（不是真实硬件）。寄存器值模拟"还在 HSI、PA9 不是复用推挽"的常见错误。
+const a = process.argv.slice(2);
+if (a[0] === '--version') { console.log('0.36.0 (模拟)'); process.exit(0); }
+if (a[0] === 'json') { console.log(JSON.stringify({ boards: [{ unique_id: '066DFF555', product_name: 'STM32 STLink (模拟)' }] })); process.exit(0); }
+const V = {
+  0xe0042000: [0x20036410],
+  0x40021000: [0x00005a83, 0, 0, 0, 0, 0x14, (1 << 2) | (1 << 14), 0],
+  0xe000ed28: [0x00008200, 0x40000000, 0, 0, 0x20005000],
+  0x40010800: [0x44444444, 0x44444434, 0x200, 0],
+  0x40013808: [625, 0x200c, 0, 0],   // USART1 BRR CR1 CR2 CR3（1.6.0 起不读 SR / DR）
+};
+for (let i = 0; i < a.length; i++) {
+  if (a[i] !== '-c') continue;
+  const m = a[i + 1].match(/read32 0x([0-9a-f]+) (\d+)/);
+  const addr = parseInt(m[1], 16); const n = +m[2] / 4;
+  const w = V[addr] || Array(n).fill(0);
+  console.log(addr.toString(16).padStart(8, '0') + ':  ' + Array.from({ length: n }, (_, k) => (w[k] || 0).toString(16).padStart(8, '0')).join(' '));
+}

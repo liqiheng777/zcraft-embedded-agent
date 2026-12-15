@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""模拟的 pyOCD 命令行（仅用于测试）：把"下载"转给虚拟开发板 vboard.py。
+<dir>/no_probe 文件存在时模拟"没有连接调试器"。只接受 stm32f100rb 目标（虚拟板的芯片）。"""
+import json, os, socket, sys, time
+D = os.environ.get('ZC_VBOARD_DIR', '/tmp/vboard')
+args = sys.argv[1:]
+if not args or args[0] in ('--version', '-V'):
+    print('0.36.0'); sys.exit(0)
+no_probe = os.path.exists(os.path.join(D, 'no_probe'))
+if args[0] == 'list':
+    if no_probe: print('No available debug probes are connected'); sys.exit(0)
+    print('  #   Probe/Board              Unique ID   Target\n-----------------------------------------------\n  0   ZCraft 虚拟调试器 (QEMU)    ZCVB0001    stm32f100rb'); sys.exit(0)
+if args[0] == 'flash':
+    if no_probe:
+        sys.stderr.write('0000123 C No connected debug probes [__main__]\n'); sys.exit(1)
+    target = args[args.index('-t') + 1] if '-t' in args else ''
+    f = args[-1]
+    if target != 'stm32f100rb':
+        sys.stderr.write(f"0000101 C Target type '{target}' not recognized. 虚拟开发板是 stm32f100rb [__main__]\n"); sys.exit(1)
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        s.connect(os.path.join(D, 'ctl.sock'))
+    except OSError:
+        sys.stderr.write('0000150 C No ACK received from target (虚拟开发板没有运行) [__main__]\n'); sys.exit(1)
+    s.sendall((json.dumps({'op': 'flash', 'file': os.path.abspath(f), 'target': target}) + '\n').encode())
+    resp = json.loads(s.makefile().readline() or '{}')
+    if not resp.get('ok'):
+        sys.stderr.write('0000200 C Failed to program: ' + str(resp.get('error')) + ' [__main__]\n'); sys.exit(1)
+    print('0000300 I Loading ' + f + ' [load_cmd]')
+    print('[==================================================] 100%')
+    print('0000900 I Erased 0 bytes (0 sectors), programmed %d bytes, skipped 0 bytes [loader]' % os.path.getsize(f))
+    sys.exit(0)
+sys.stderr.write('模拟 pyocd 不支持这个命令：' + ' '.join(args) + '\n'); sys.exit(2)

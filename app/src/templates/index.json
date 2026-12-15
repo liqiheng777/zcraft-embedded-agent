@@ -1,0 +1,81 @@
+{
+  "note": "ZCraft 工程模板。所有内置模板都是候选模板：在真实 Keil 中编译通过并经人工确认前，verify.level 保持 candidate，界面上不显示为已验证。启动文件、CMSIS 头文件和标准库来自用户自己安装的 Keil 芯片包（Run-Time Environment），模板不分发这些文件。",
+  "templates": [
+    {
+      "id": "f103-reg-blink",
+      "name": "STM32F103 寄存器点灯",
+      "desc": "最小工程：CMSIS 头文件 + 启动文件，直接操作寄存器让 PC13 的 LED 每 0.5 秒翻转。适合确认工具链、芯片包和下载器是否正常。",
+      "chips": ["STM32F103C8", "STM32F103CB", "STM32F103RC", "STM32F103RE", "STM32F103ZE"],
+      "device": "STM32F103C8",
+      "toolchain": "Keil MDK 5（ARM Compiler 5 或 6）",
+      "library": "寄存器（CMSIS）",
+      "rte": ["CMSIS:CORE", "Device:Startup"],
+      "requires": ["keil-mdk", "pack:Keil.STM32F1xx_DFP"],
+      "files": ["User/main.c"],
+      "drivers": [],
+      "defines": [],
+      "wiring": [{ "mcu_pin": "PC13", "device": "LED", "device_pin": "LED", "note": "最小系统板板载 LED，低电平点亮" }],
+      "license": "MIT（ZCraft 编写的模板代码）；启动文件与 CMSIS 头文件由 Keil 芯片包提供，遵循芯片包自身许可",
+      "verify": { "level": "candidate", "note": "未在 Keil 中编译；只做过主机 GCC 语法检查（使用桩头文件）" }
+    },
+    {
+      "id": "f103-std-blink",
+      "name": "STM32F103 标准库点灯",
+      "desc": "标准外设库（StdPeriph）点灯工程。标准库从 Keil 芯片包的 Run-Time Environment 引入，不需要自己拷贝 Libraries 文件夹。",
+      "chips": ["STM32F103C8", "STM32F103CB", "STM32F103RC", "STM32F103RE", "STM32F103ZE"],
+      "device": "STM32F103C8",
+      "toolchain": "Keil MDK 5（ARM Compiler 5 或 6）",
+      "library": "标准库（Keil RTE StdPeriph Drivers）",
+      "rte": ["CMSIS:CORE", "Device:Startup", "Device:StdPeriph Drivers:Framework", "Device:StdPeriph Drivers:RCC", "Device:StdPeriph Drivers:GPIO"],
+      "requires": ["keil-mdk", "pack:Keil.STM32F1xx_DFP"],
+      "files": ["User/main.c"],
+      "drivers": [],
+      "defines": ["USE_STDPERIPH_DRIVER"],
+      "wiring": [{ "mcu_pin": "PC13", "device": "LED", "device_pin": "LED", "note": "最小系统板板载 LED，低电平点亮" }],
+      "license": "MIT（ZCraft 编写的模板代码）；标准库由 Keil 芯片包提供",
+      "verify": { "level": "candidate", "note": "未在 Keil 中编译；只做过主机 GCC 语法检查（使用桩头文件）" }
+    },
+    {
+      "id": "f103-std-uart",
+      "name": "STM32F103 标准库串口回显",
+      "desc": "USART1（PA9/PA10）115200，printf 重定向，接收中断回显并按行打印；包含溢出（ORE）清除。配合 ZCraft 串口助手和测试中心使用。",
+      "chips": ["STM32F103C8", "STM32F103CB", "STM32F103RC", "STM32F103RE", "STM32F103ZE"],
+      "device": "STM32F103C8",
+      "toolchain": "Keil MDK 5（ARM Compiler 5 或 6），勾选 MicroLIB",
+      "library": "标准库（Keil RTE StdPeriph Drivers）",
+      "rte": ["CMSIS:CORE", "Device:Startup", "Device:StdPeriph Drivers:Framework", "Device:StdPeriph Drivers:RCC", "Device:StdPeriph Drivers:GPIO", "Device:StdPeriph Drivers:USART"],
+      "requires": ["keil-mdk", "pack:Keil.STM32F1xx_DFP"],
+      "files": ["User/main.c"],
+      "drivers": [],
+      "defines": ["USE_STDPERIPH_DRIVER"],
+      "microlib": true,
+      "wiring": [
+        { "mcu_pin": "PA9", "device": "USB 转串口", "device_pin": "RXD", "note": "单片机 TX" },
+        { "mcu_pin": "PA10", "device": "USB 转串口", "device_pin": "TXD", "note": "单片机 RX" }
+      ],
+      "tests": [{ "title": "上电打印版本", "kind": "serial", "expect": "ZCraft UART template" }],
+      "license": "MIT（ZCraft 编写的模板代码）；标准库由 Keil 芯片包提供",
+      "verify": { "level": "candidate", "note": "未在 Keil 中编译；只做过主机 GCC 语法检查（使用桩头文件）" }
+    },
+    {
+      "id": "f103-std-oled",
+      "name": "STM32F103 标准库 OLED 显示",
+      "desc": "0.96 寸 SSD1306 OLED（软件 I2C，PB6/PB7），显示标题和递增计数。驱动来自 ZCraft 驱动库（只做过主机语法检查）。",
+      "chips": ["STM32F103C8", "STM32F103CB", "STM32F103RC", "STM32F103RE", "STM32F103ZE"],
+      "device": "STM32F103C8",
+      "toolchain": "Keil MDK 5（ARM Compiler 5 或 6）",
+      "library": "标准库（Keil RTE StdPeriph Drivers）+ ZCraft 驱动库",
+      "rte": ["CMSIS:CORE", "Device:Startup", "Device:StdPeriph Drivers:Framework", "Device:StdPeriph Drivers:RCC", "Device:StdPeriph Drivers:GPIO"],
+      "requires": ["keil-mdk", "pack:Keil.STM32F1xx_DFP"],
+      "files": ["User/main.c"],
+      "drivers": ["oled"],
+      "defines": ["USE_STDPERIPH_DRIVER", "ZC_PLATFORM_STD"],
+      "wiring": [
+        { "mcu_pin": "PB6", "device": "OLED", "device_pin": "SCL", "note": "软件 I2C" },
+        { "mcu_pin": "PB7", "device": "OLED", "device_pin": "SDA", "note": "软件 I2C" }
+      ],
+      "license": "MIT（ZCraft 编写的模板代码与驱动）；标准库由 Keil 芯片包提供",
+      "verify": { "level": "candidate", "note": "未在 Keil 中编译、未在 OLED 上显示验证；模板和驱动只做过主机 GCC 语法检查" }
+    }
+  ]
+}

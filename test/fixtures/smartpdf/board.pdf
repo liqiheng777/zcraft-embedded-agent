@@ -1,0 +1,1682 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 5 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+/Outlines 8 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+>>
+/MediaBox [ 0.0 0.0 200 200 ]
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Type /Page
+/Resources <<
+>>
+/MediaBox [ 0.0 0.0 200 200 ]
+/Parent 2 0 R
+>>
+endobj
+6 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+7 0 obj
+<<
+/A 6 0 R
+/Title (Schematic\050\042All Documents\042\054Physical\051)
+/Parent 8 0 R
+/Count 87
+/First 10 0 R
+/Last 10 0 R
+/Next 184 0 R
+>>
+endobj
+8 0 obj
+<<
+/First 7 0 R
+/Count 90
+/Last 184 0 R
+>>
+endobj
+9 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+10 0 obj
+<<
+/A 9 0 R
+/Title (MCU\056SchDoc)
+/Parent 7 0 R
+/Count 86
+/First 12 0 R
+/Last 78 0 R
+>>
+endobj
+11 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+12 0 obj
+<<
+/A 11 0 R
+/Title (Components)
+/Parent 10 0 R
+/Count 32
+/First 14 0 R
+/Last 68 0 R
+/Next 78 0 R
+>>
+endobj
+13 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+14 0 obj
+<<
+/A 13 0 R
+/Title (U1)
+/Parent 12 0 R
+/Count 9
+/First 16 0 R
+/Last 32 0 R
+/Next 34 0 R
+>>
+endobj
+15 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+16 0 obj
+<<
+/A 15 0 R
+/Title (U1\05510)
+/Parent 14 0 R
+/Count 0
+/Next 18 0 R
+>>
+endobj
+17 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+18 0 obj
+<<
+/A 17 0 R
+/Title (U1\05511)
+/Prev 16 0 R
+/Parent 14 0 R
+/Count 0
+/Next 20 0 R
+>>
+endobj
+19 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+20 0 obj
+<<
+/A 19 0 R
+/Title (U1\05512)
+/Prev 18 0 R
+/Parent 14 0 R
+/Count 0
+/Next 22 0 R
+>>
+endobj
+21 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+22 0 obj
+<<
+/A 21 0 R
+/Title (U1\05530)
+/Prev 20 0 R
+/Parent 14 0 R
+/Count 0
+/Next 24 0 R
+>>
+endobj
+23 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+24 0 obj
+<<
+/A 23 0 R
+/Title (U1\05531)
+/Prev 22 0 R
+/Parent 14 0 R
+/Count 0
+/Next 26 0 R
+>>
+endobj
+25 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+26 0 obj
+<<
+/A 25 0 R
+/Title (U1\05542)
+/Prev 24 0 R
+/Parent 14 0 R
+/Count 0
+/Next 28 0 R
+>>
+endobj
+27 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+28 0 obj
+<<
+/A 27 0 R
+/Title (U1\05543)
+/Prev 26 0 R
+/Parent 14 0 R
+/Count 0
+/Next 30 0 R
+>>
+endobj
+29 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+30 0 obj
+<<
+/A 29 0 R
+/Title (U1\05546)
+/Prev 28 0 R
+/Parent 14 0 R
+/Count 0
+/Next 32 0 R
+>>
+endobj
+31 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+32 0 obj
+<<
+/A 31 0 R
+/Title (U1\05549)
+/Prev 30 0 R
+/Parent 14 0 R
+/Count 0
+>>
+endobj
+33 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+34 0 obj
+<<
+/A 33 0 R
+/Title (R5)
+/Prev 14 0 R
+/Parent 12 0 R
+/Count 2
+/First 36 0 R
+/Last 38 0 R
+/Next 40 0 R
+>>
+endobj
+35 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+36 0 obj
+<<
+/A 35 0 R
+/Title (R5\0551)
+/Parent 34 0 R
+/Count 0
+/Next 38 0 R
+>>
+endobj
+37 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+38 0 obj
+<<
+/A 37 0 R
+/Title (R5\0552)
+/Prev 36 0 R
+/Parent 34 0 R
+/Count 0
+>>
+endobj
+39 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+40 0 obj
+<<
+/A 39 0 R
+/Title (R6)
+/Prev 34 0 R
+/Parent 12 0 R
+/Count 2
+/First 42 0 R
+/Last 44 0 R
+/Next 46 0 R
+>>
+endobj
+41 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+42 0 obj
+<<
+/A 41 0 R
+/Title (R6\0551)
+/Parent 40 0 R
+/Count 0
+/Next 44 0 R
+>>
+endobj
+43 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+44 0 obj
+<<
+/A 43 0 R
+/Title (R6\0552)
+/Prev 42 0 R
+/Parent 40 0 R
+/Count 0
+>>
+endobj
+45 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+46 0 obj
+<<
+/A 45 0 R
+/Title (FB1)
+/Prev 40 0 R
+/Parent 12 0 R
+/Count 2
+/First 48 0 R
+/Last 50 0 R
+/Next 52 0 R
+>>
+endobj
+47 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+48 0 obj
+<<
+/A 47 0 R
+/Title (FB1\0551)
+/Parent 46 0 R
+/Count 0
+/Next 50 0 R
+>>
+endobj
+49 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+50 0 obj
+<<
+/A 49 0 R
+/Title (FB1\0552)
+/Prev 48 0 R
+/Parent 46 0 R
+/Count 0
+>>
+endobj
+51 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+52 0 obj
+<<
+/A 51 0 R
+/Title (D1)
+/Prev 46 0 R
+/Parent 12 0 R
+/Count 2
+/First 54 0 R
+/Last 56 0 R
+/Next 58 0 R
+>>
+endobj
+53 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+54 0 obj
+<<
+/A 53 0 R
+/Title (D1\0551)
+/Parent 52 0 R
+/Count 0
+/Next 56 0 R
+>>
+endobj
+55 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+56 0 obj
+<<
+/A 55 0 R
+/Title (D1\0552)
+/Prev 54 0 R
+/Parent 52 0 R
+/Count 0
+>>
+endobj
+57 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+58 0 obj
+<<
+/A 57 0 R
+/Title (J2)
+/Prev 52 0 R
+/Parent 12 0 R
+/Count 4
+/First 60 0 R
+/Last 66 0 R
+/Next 68 0 R
+>>
+endobj
+59 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+60 0 obj
+<<
+/A 59 0 R
+/Title (J2\0551)
+/Parent 58 0 R
+/Count 0
+/Next 62 0 R
+>>
+endobj
+61 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+62 0 obj
+<<
+/A 61 0 R
+/Title (J2\0552)
+/Prev 60 0 R
+/Parent 58 0 R
+/Count 0
+/Next 64 0 R
+>>
+endobj
+63 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+64 0 obj
+<<
+/A 63 0 R
+/Title (J2\0553)
+/Prev 62 0 R
+/Parent 58 0 R
+/Count 0
+/Next 66 0 R
+>>
+endobj
+65 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+66 0 obj
+<<
+/A 65 0 R
+/Title (J2\0554)
+/Prev 64 0 R
+/Parent 58 0 R
+/Count 0
+>>
+endobj
+67 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+68 0 obj
+<<
+/A 67 0 R
+/Title (U3)
+/Prev 58 0 R
+/Parent 12 0 R
+/Count 4
+/First 70 0 R
+/Last 76 0 R
+>>
+endobj
+69 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+70 0 obj
+<<
+/A 69 0 R
+/Title (U3\0551)
+/Parent 68 0 R
+/Count 0
+/Next 72 0 R
+>>
+endobj
+71 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+72 0 obj
+<<
+/A 71 0 R
+/Title (U3\0552)
+/Prev 70 0 R
+/Parent 68 0 R
+/Count 0
+/Next 74 0 R
+>>
+endobj
+73 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+74 0 obj
+<<
+/A 73 0 R
+/Title (U3\0553)
+/Prev 72 0 R
+/Parent 68 0 R
+/Count 0
+/Next 76 0 R
+>>
+endobj
+75 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+76 0 obj
+<<
+/A 75 0 R
+/Title (U3\0554)
+/Prev 74 0 R
+/Parent 68 0 R
+/Count 0
+>>
+endobj
+77 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+78 0 obj
+<<
+/A 77 0 R
+/Title (Nets)
+/Prev 12 0 R
+/Parent 10 0 R
+/Count 52
+/First 80 0 R
+/Last 176 0 R
+>>
+endobj
+79 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+80 0 obj
+<<
+/A 79 0 R
+/Title (LED\137R)
+/Parent 78 0 R
+/Count 4
+/First 82 0 R
+/Last 88 0 R
+/Next 90 0 R
+>>
+endobj
+81 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+82 0 obj
+<<
+/A 81 0 R
+/Title (Pins)
+/Parent 80 0 R
+/Count 2
+/First 84 0 R
+/Last 86 0 R
+/Next 88 0 R
+>>
+endobj
+83 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+84 0 obj
+<<
+/A 83 0 R
+/Title (U1\05510)
+/Parent 82 0 R
+/Count 0
+/Next 86 0 R
+>>
+endobj
+85 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+86 0 obj
+<<
+/A 85 0 R
+/Title (R5\0551)
+/Prev 84 0 R
+/Parent 82 0 R
+/Count 0
+>>
+endobj
+87 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+88 0 obj
+<<
+/A 87 0 R
+/Title (NetLabels)
+/Prev 82 0 R
+/Parent 80 0 R
+/Count 0
+>>
+endobj
+89 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+90 0 obj
+<<
+/A 89 0 R
+/Title (NetR5\1372)
+/Prev 80 0 R
+/Parent 78 0 R
+/Count 4
+/First 92 0 R
+/Last 98 0 R
+/Next 100 0 R
+>>
+endobj
+91 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+92 0 obj
+<<
+/A 91 0 R
+/Title (Pins)
+/Parent 90 0 R
+/Count 2
+/First 94 0 R
+/Last 96 0 R
+/Next 98 0 R
+>>
+endobj
+93 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+94 0 obj
+<<
+/A 93 0 R
+/Title (R5\0552)
+/Parent 92 0 R
+/Count 0
+/Next 96 0 R
+>>
+endobj
+95 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+96 0 obj
+<<
+/A 95 0 R
+/Title (D1\0551)
+/Prev 94 0 R
+/Parent 92 0 R
+/Count 0
+>>
+endobj
+97 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+98 0 obj
+<<
+/A 97 0 R
+/Title (NetLabels)
+/Prev 92 0 R
+/Parent 90 0 R
+/Count 0
+>>
+endobj
+99 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+100 0 obj
+<<
+/A 99 0 R
+/Title (GND)
+/Prev 90 0 R
+/Parent 78 0 R
+/Count 6
+/First 102 0 R
+/Last 112 0 R
+/Next 114 0 R
+>>
+endobj
+101 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+102 0 obj
+<<
+/A 101 0 R
+/Title (Pins)
+/Parent 100 0 R
+/Count 4
+/First 104 0 R
+/Last 110 0 R
+/Next 112 0 R
+>>
+endobj
+103 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+104 0 obj
+<<
+/A 103 0 R
+/Title (D1\0552)
+/Parent 102 0 R
+/Count 0
+/Next 106 0 R
+>>
+endobj
+105 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+106 0 obj
+<<
+/A 105 0 R
+/Title (U1\05531)
+/Prev 104 0 R
+/Parent 102 0 R
+/Count 0
+/Next 108 0 R
+>>
+endobj
+107 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+108 0 obj
+<<
+/A 107 0 R
+/Title (J2\0554)
+/Prev 106 0 R
+/Parent 102 0 R
+/Count 0
+/Next 110 0 R
+>>
+endobj
+109 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+110 0 obj
+<<
+/A 109 0 R
+/Title (U3\0552)
+/Prev 108 0 R
+/Parent 102 0 R
+/Count 0
+>>
+endobj
+111 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+112 0 obj
+<<
+/A 111 0 R
+/Title (NetLabels)
+/Prev 102 0 R
+/Parent 100 0 R
+/Count 0
+>>
+endobj
+113 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+114 0 obj
+<<
+/A 113 0 R
+/Title (UART1\137TX)
+/Prev 100 0 R
+/Parent 78 0 R
+/Count 4
+/First 116 0 R
+/Last 122 0 R
+/Next 124 0 R
+>>
+endobj
+115 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+116 0 obj
+<<
+/A 115 0 R
+/Title (Pins)
+/Parent 114 0 R
+/Count 2
+/First 118 0 R
+/Last 120 0 R
+/Next 122 0 R
+>>
+endobj
+117 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+118 0 obj
+<<
+/A 117 0 R
+/Title (U1\05530)
+/Parent 116 0 R
+/Count 0
+/Next 120 0 R
+>>
+endobj
+119 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+120 0 obj
+<<
+/A 119 0 R
+/Title (R6\0551)
+/Prev 118 0 R
+/Parent 116 0 R
+/Count 0
+>>
+endobj
+121 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+122 0 obj
+<<
+/A 121 0 R
+/Title (NetLabels)
+/Prev 116 0 R
+/Parent 114 0 R
+/Count 0
+>>
+endobj
+123 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+124 0 obj
+<<
+/A 123 0 R
+/Title (NetR6\1372)
+/Prev 114 0 R
+/Parent 78 0 R
+/Count 4
+/First 126 0 R
+/Last 132 0 R
+/Next 134 0 R
+>>
+endobj
+125 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+126 0 obj
+<<
+/A 125 0 R
+/Title (Pins)
+/Parent 124 0 R
+/Count 2
+/First 128 0 R
+/Last 130 0 R
+/Next 132 0 R
+>>
+endobj
+127 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+128 0 obj
+<<
+/A 127 0 R
+/Title (R6\0552)
+/Parent 126 0 R
+/Count 0
+/Next 130 0 R
+>>
+endobj
+129 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+130 0 obj
+<<
+/A 129 0 R
+/Title (J2\0552)
+/Prev 128 0 R
+/Parent 126 0 R
+/Count 0
+>>
+endobj
+131 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+132 0 obj
+<<
+/A 131 0 R
+/Title (NetLabels)
+/Prev 126 0 R
+/Parent 124 0 R
+/Count 0
+>>
+endobj
+133 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+134 0 obj
+<<
+/A 133 0 R
+/Title (UART1\137RX)
+/Prev 124 0 R
+/Parent 78 0 R
+/Count 4
+/First 136 0 R
+/Last 142 0 R
+/Next 144 0 R
+>>
+endobj
+135 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+136 0 obj
+<<
+/A 135 0 R
+/Title (Pins)
+/Parent 134 0 R
+/Count 2
+/First 138 0 R
+/Last 140 0 R
+/Next 142 0 R
+>>
+endobj
+137 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+138 0 obj
+<<
+/A 137 0 R
+/Title (U1\05543)
+/Parent 136 0 R
+/Count 0
+/Next 140 0 R
+>>
+endobj
+139 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+140 0 obj
+<<
+/A 139 0 R
+/Title (J2\0553)
+/Prev 138 0 R
+/Parent 136 0 R
+/Count 0
+>>
+endobj
+141 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+142 0 obj
+<<
+/A 141 0 R
+/Title (NetLabels)
+/Prev 136 0 R
+/Parent 134 0 R
+/Count 0
+>>
+endobj
+143 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+144 0 obj
+<<
+/A 143 0 R
+/Title (I2C\137SCL)
+/Prev 134 0 R
+/Parent 78 0 R
+/Count 4
+/First 146 0 R
+/Last 152 0 R
+/Next 154 0 R
+>>
+endobj
+145 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+146 0 obj
+<<
+/A 145 0 R
+/Title (Pins)
+/Parent 144 0 R
+/Count 2
+/First 148 0 R
+/Last 150 0 R
+/Next 152 0 R
+>>
+endobj
+147 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+148 0 obj
+<<
+/A 147 0 R
+/Title (U1\05542)
+/Parent 146 0 R
+/Count 0
+/Next 150 0 R
+>>
+endobj
+149 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+150 0 obj
+<<
+/A 149 0 R
+/Title (U3\0554)
+/Prev 148 0 R
+/Parent 146 0 R
+/Count 0
+>>
+endobj
+151 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+152 0 obj
+<<
+/A 151 0 R
+/Title (NetLabels)
+/Prev 146 0 R
+/Parent 144 0 R
+/Count 0
+>>
+endobj
+153 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+154 0 obj
+<<
+/A 153 0 R
+/Title (VCC\1373V3)
+/Prev 144 0 R
+/Parent 78 0 R
+/Count 5
+/First 156 0 R
+/Last 164 0 R
+/Next 166 0 R
+>>
+endobj
+155 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+156 0 obj
+<<
+/A 155 0 R
+/Title (Pins)
+/Parent 154 0 R
+/Count 3
+/First 158 0 R
+/Last 162 0 R
+/Next 164 0 R
+>>
+endobj
+157 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+158 0 obj
+<<
+/A 157 0 R
+/Title (U1\05549)
+/Parent 156 0 R
+/Count 0
+/Next 160 0 R
+>>
+endobj
+159 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+160 0 obj
+<<
+/A 159 0 R
+/Title (FB1\0552)
+/Prev 158 0 R
+/Parent 156 0 R
+/Count 0
+/Next 162 0 R
+>>
+endobj
+161 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+162 0 obj
+<<
+/A 161 0 R
+/Title (U3\0551)
+/Prev 160 0 R
+/Parent 156 0 R
+/Count 0
+>>
+endobj
+163 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+164 0 obj
+<<
+/A 163 0 R
+/Title (NetLabels)
+/Prev 156 0 R
+/Parent 154 0 R
+/Count 0
+>>
+endobj
+165 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+166 0 obj
+<<
+/A 165 0 R
+/Title (VBUS)
+/Prev 154 0 R
+/Parent 78 0 R
+/Count 4
+/First 168 0 R
+/Last 174 0 R
+/Next 176 0 R
+>>
+endobj
+167 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+168 0 obj
+<<
+/A 167 0 R
+/Title (Pins)
+/Parent 166 0 R
+/Count 2
+/First 170 0 R
+/Last 172 0 R
+/Next 174 0 R
+>>
+endobj
+169 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+170 0 obj
+<<
+/A 169 0 R
+/Title (FB1\0551)
+/Parent 168 0 R
+/Count 0
+/Next 172 0 R
+>>
+endobj
+171 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+172 0 obj
+<<
+/A 171 0 R
+/Title (J2\0551)
+/Prev 170 0 R
+/Parent 168 0 R
+/Count 0
+>>
+endobj
+173 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+174 0 obj
+<<
+/A 173 0 R
+/Title (NetLabels)
+/Prev 168 0 R
+/Parent 166 0 R
+/Count 0
+>>
+endobj
+175 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+176 0 obj
+<<
+/A 175 0 R
+/Title (SWDIO)
+/Prev 166 0 R
+/Parent 78 0 R
+/Count 3
+/First 178 0 R
+/Last 182 0 R
+>>
+endobj
+177 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+178 0 obj
+<<
+/A 177 0 R
+/Title (Pins)
+/Parent 176 0 R
+/Count 1
+/First 180 0 R
+/Last 180 0 R
+/Next 182 0 R
+>>
+endobj
+179 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+180 0 obj
+<<
+/A 179 0 R
+/Title (U1\05546)
+/Parent 178 0 R
+/Count 0
+>>
+endobj
+181 0 obj
+<<
+/D [ 4 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+182 0 obj
+<<
+/A 181 0 R
+/Title (NetLabels)
+/Prev 178 0 R
+/Parent 176 0 R
+/Count 0
+>>
+endobj
+183 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+184 0 obj
+<<
+/A 183 0 R
+/Title (Assembly Drawings)
+/Prev 7 0 R
+/Parent 8 0 R
+/Count 1
+/First 186 0 R
+/Last 186 0 R
+>>
+endobj
+185 0 obj
+<<
+/D [ 5 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+186 0 obj
+<<
+/A 185 0 R
+/Title (Components)
+/Parent 184 0 R
+/Count 0
+>>
+endobj
+xref
+0 187
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000119 00000 n 
+0000000184 00000 n 
+0000000278 00000 n 
+0000000372 00000 n 
+0000000420 00000 n 
+0000000575 00000 n 
+0000000633 00000 n 
+0000000681 00000 n 
+0000000786 00000 n 
+0000000835 00000 n 
+0000000952 00000 n 
+0000001001 00000 n 
+0000001109 00000 n 
+0000001158 00000 n 
+0000001245 00000 n 
+0000001294 00000 n 
+0000001394 00000 n 
+0000001443 00000 n 
+0000001543 00000 n 
+0000001592 00000 n 
+0000001692 00000 n 
+0000001741 00000 n 
+0000001841 00000 n 
+0000001890 00000 n 
+0000001990 00000 n 
+0000002039 00000 n 
+0000002139 00000 n 
+0000002188 00000 n 
+0000002288 00000 n 
+0000002337 00000 n 
+0000002424 00000 n 
+0000002473 00000 n 
+0000002594 00000 n 
+0000002643 00000 n 
+0000002729 00000 n 
+0000002778 00000 n 
+0000002864 00000 n 
+0000002913 00000 n 
+0000003034 00000 n 
+0000003083 00000 n 
+0000003169 00000 n 
+0000003218 00000 n 
+0000003304 00000 n 
+0000003353 00000 n 
+0000003475 00000 n 
+0000003524 00000 n 
+0000003611 00000 n 
+0000003660 00000 n 
+0000003747 00000 n 
+0000003796 00000 n 
+0000003917 00000 n 
+0000003966 00000 n 
+0000004052 00000 n 
+0000004101 00000 n 
+0000004187 00000 n 
+0000004236 00000 n 
+0000004357 00000 n 
+0000004406 00000 n 
+0000004492 00000 n 
+0000004541 00000 n 
+0000004640 00000 n 
+0000004689 00000 n 
+0000004788 00000 n 
+0000004837 00000 n 
+0000004923 00000 n 
+0000004972 00000 n 
+0000005080 00000 n 
+0000005129 00000 n 
+0000005215 00000 n 
+0000005264 00000 n 
+0000005363 00000 n 
+0000005412 00000 n 
+0000005511 00000 n 
+0000005560 00000 n 
+0000005646 00000 n 
+0000005695 00000 n 
+0000005807 00000 n 
+0000005856 00000 n 
+0000005970 00000 n 
+0000006019 00000 n 
+0000006129 00000 n 
+0000006178 00000 n 
+0000006265 00000 n 
+0000006314 00000 n 
+0000006400 00000 n 
+0000006449 00000 n 
+0000006537 00000 n 
+0000006586 00000 n 
+0000006716 00000 n 
+0000006765 00000 n 
+0000006875 00000 n 
+0000006924 00000 n 
+0000007010 00000 n 
+0000007059 00000 n 
+0000007145 00000 n 
+0000007194 00000 n 
+0000007282 00000 n 
+0000007331 00000 n 
+0000007457 00000 n 
+0000007507 00000 n 
+0000007623 00000 n 
+0000007673 00000 n 
+0000007763 00000 n 
+0000007813 00000 n 
+0000007918 00000 n 
+0000007968 00000 n 
+0000008072 00000 n 
+0000008122 00000 n 
+0000008212 00000 n 
+0000008262 00000 n 
+0000008354 00000 n 
+0000008404 00000 n 
+0000008540 00000 n 
+0000008590 00000 n 
+0000008706 00000 n 
+0000008756 00000 n 
+0000008847 00000 n 
+0000008897 00000 n 
+0000008987 00000 n 
+0000009037 00000 n 
+0000009129 00000 n 
+0000009179 00000 n 
+0000009314 00000 n 
+0000009364 00000 n 
+0000009480 00000 n 
+0000009530 00000 n 
+0000009620 00000 n 
+0000009670 00000 n 
+0000009760 00000 n 
+0000009810 00000 n 
+0000009902 00000 n 
+0000009952 00000 n 
+0000010088 00000 n 
+0000010138 00000 n 
+0000010254 00000 n 
+0000010304 00000 n 
+0000010395 00000 n 
+0000010445 00000 n 
+0000010535 00000 n 
+0000010585 00000 n 
+0000010677 00000 n 
+0000010727 00000 n 
+0000010862 00000 n 
+0000010912 00000 n 
+0000011028 00000 n 
+0000011078 00000 n 
+0000011169 00000 n 
+0000011219 00000 n 
+0000011309 00000 n 
+0000011359 00000 n 
+0000011451 00000 n 
+0000011501 00000 n 
+0000011636 00000 n 
+0000011686 00000 n 
+0000011802 00000 n 
+0000011852 00000 n 
+0000011943 00000 n 
+0000011993 00000 n 
+0000012098 00000 n 
+0000012148 00000 n 
+0000012238 00000 n 
+0000012288 00000 n 
+0000012380 00000 n 
+0000012430 00000 n 
+0000012559 00000 n 
+0000012609 00000 n 
+0000012725 00000 n 
+0000012775 00000 n 
+0000012866 00000 n 
+0000012916 00000 n 
+0000013006 00000 n 
+0000013056 00000 n 
+0000013148 00000 n 
+0000013198 00000 n 
+0000013314 00000 n 
+0000013364 00000 n 
+0000013480 00000 n 
+0000013530 00000 n 
+0000013607 00000 n 
+0000013657 00000 n 
+0000013749 00000 n 
+0000013799 00000 n 
+0000013924 00000 n 
+0000013974 00000 n 
+trailer
+<<
+/Size 187
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+14053
+%%EOF

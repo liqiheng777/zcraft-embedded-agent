@@ -1,0 +1,97 @@
+{
+  "name": "zcraft",
+  "productName": "ZCraft",
+  "version": "2.0.0",
+  "description": "ZCraft — an open-source AI agent for embedded development (build, flash, serial verification, hardware-in-the-loop debugging).",
+  "author": "ZCraft contributors",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.332",
+    "adm-zip": "^0.6.1",
+    "serialport": "^13.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@highlightjs/cdn-assets": "^11.12.0",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "diff": "^9.0.0",
+    "dompurify": "^3.5.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.3.0"
+  },
+  "build": {
+    "appId": "org.zcraft.app",
+    "productName": "ZCraft",
+    "copyright": "Copyright © ZCraft contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "asar": false,
+    "npmRebuild": false,
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/@anthropic-ai/claude-agent-sdk-linux*/**",
+      "!node_modules/@anthropic-ai/claude-agent-sdk-darwin*/**",
+      "!node_modules/@highlightjs/**",
+      "!node_modules/@serialport/bindings-cpp/prebuilds/{android,darwin,linux}*/**",
+      "!node_modules/**/{test,tests,__tests__,docs,example,examples}/**",
+      "!node_modules/**/*.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "ZCraft",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "ZCraft",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "language": "1033",
+      "installerLanguages": [
+        "en_US",
+        "zh_CN",
+        "de_DE"
+      ],
+      "unicode": true,
+      "runAfterFinish": true,
+      "artifactName": "ZCraft-Setup-${version}.exe",
+      "uninstallDisplayName": "ZCraft",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/liqiheng777/zcraft-embedded-agent",
+  "bugs": {
+    "url": "https://github.com/liqiheng777/zcraft-embedded-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liqiheng777/zcraft-embedded-agent.git"
+  }
+}

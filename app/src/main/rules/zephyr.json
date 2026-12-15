@@ -1,0 +1,23 @@
+{
+  "platform": "zephyr",
+  "name": "Zephyr RTOS",
+  "updated": "2026-12-04",
+  "sources": [
+    { "id": "z_isr", "title": "Zephyr 文档：Interrupts（ISR 中可用 / 不可用的内核 API）", "url": "https://docs.zephyrproject.org/latest/kernel/services/interrupts.html" },
+    { "id": "z_dev", "title": "Zephyr 文档：Device Driver Model（DEVICE_DT_GET、device_is_ready）", "url": "https://docs.zephyrproject.org/latest/kernel/drivers/index.html" },
+    { "id": "z_i2c", "title": "Zephyr 文档：I2C（target 模式 API）", "url": "https://docs.zephyrproject.org/latest/hardware/peripherals/i2c.html" },
+    { "id": "z_kconfig", "title": "Zephyr 文档：Kconfig / prj.conf 配置", "url": "https://docs.zephyrproject.org/latest/build/kconfig/index.html" },
+    { "id": "z_work", "title": "Zephyr 文档：Workqueue（把中断里的工作推迟到线程）", "url": "https://docs.zephyrproject.org/latest/kernel/services/threads/workqueue.html" }
+  ],
+  "rules": [
+    { "id": "Z-ISR-NO-BLOCK", "kind": "hard", "when": "isr|interrupt|中断|callback|回调|irq_connect|gpio_init_callback|k_timer", "text": "ISR（IRQ_CONNECT 注册的函数、GPIO 中断回调、k_timer 到期函数）里不能调用会阻塞的内核 API：不能 k_sleep / k_msleep / k_usleep，不能用非 K_NO_WAIT 的 k_sem_take / k_mutex_lock / k_msgq_get，不能使用互斥量。需要耗时处理时用 k_work_submit 推迟到工作队列线程。", "source": "z_isr", "check": { "type": "isr_forbid", "calls": ["k_sleep", "k_msleep", "k_usleep", "k_mutex_lock", "k_mutex_unlock"] } },
+    { "id": "Z-DEVICE-READY", "kind": "hard", "when": "device_dt_get|device_get_binding|gpio_dt_spec|驱动|设备", "text": "用 DEVICE_DT_GET / GPIO_DT_SPEC_GET 等取得设备后，先用 device_is_ready()（或 gpio_is_ready_dt() 等 *_is_ready_dt）检查，未就绪时报错并返回，不要直接使用。", "source": "z_dev", "check": { "type": "require_after", "first": "DEVICE_DT_GET", "then": "device_is_ready|_is_ready_dt", "level": "warning" } },
+    { "id": "Z-CHECK-RET", "kind": "advice", "when": "", "text": "Zephyr API 失败时返回负的 errno（例如 -EIO、-EBUSY、-ETIMEDOUT），调用后判断 ret < 0 并处理（记录 LOG_ERR、返回或重试），不要忽略返回值。", "source": "z_dev" },
+    { "id": "Z-I2C-TARGET", "kind": "conditional", "when": "i2c.*(slave|target)|从机", "text": "I2C 从机模式使用 i2c_target_register / i2c_target_config / i2c_target_callbacks（旧的 i2c_slave_* 名称已弃用）。", "source": "z_i2c", "check": { "type": "deprecated", "calls": ["i2c_slave_register", "i2c_slave_unregister", "i2c_slave_driver_register"], "replacement": "i2c_target_register / i2c_target_unregister", "level": "warning" } },
+    { "id": "Z-KCONFIG", "kind": "hard", "when": "", "text": "用到的子系统要在 prj.conf 里打开对应 Kconfig（例如 CONFIG_GPIO=y、CONFIG_I2C=y、CONFIG_LOG=y、CONFIG_NETWORKING=y），并把需要的 prj.conf 改动一起给出。", "source": "z_kconfig" },
+    { "id": "Z-TIME-MACROS", "kind": "advice", "when": "sleep|timeout|延时|超时", "text": "超时参数用 K_MSEC() / K_SECONDS() / K_NO_WAIT / K_FOREVER 宏，不要直接传整数；测时间间隔用 k_uptime_get() 或 k_cycle_get_32()。", "source": "z_isr" },
+    { "id": "Z-ATOMIC-SHARED", "kind": "advice", "when": "isr|interrupt|中断|共享|shared|flag", "text": "ISR 与线程共享的标志 / 计数优先用 atomic_t（atomic_set / atomic_get / atomic_inc）或在 irq_lock / k_spinlock 保护下访问；volatile 不能保证读改写的原子性。", "source": "z_isr" },
+    { "id": "Z-SPINLOCK", "kind": "conditional", "when": "spinlock|k_spin|irq_lock|临界", "text": "需要同时防止中断和其他 CPU 访问时用 k_spinlock（k_spin_lock / k_spin_unlock，保存并恢复 key），持锁时间要短，持锁期间不能阻塞。", "source": "z_isr" },
+    { "id": "Z-LOG", "kind": "advice", "when": "log|printk|打印", "text": "正式代码用 LOG_MODULE_REGISTER + LOG_INF / LOG_ERR（需要 CONFIG_LOG=y），调试打印可用 printk；ISR 里避免大量打印。", "source": "z_kconfig" }
+  ]
+}

@@ -1,0 +1,1509 @@
+{
+ "version": "1.8.0",
+ "note": "模块资料目录。driver 不为空的条目有内置驱动（见驱动的验证等级）；为空的只有资料。参数以 source 列出的原厂资料为准，ZCraft 没有对这些器件做真机测试。",
+ "modules": [
+  {
+   "id": "oled_ssd1306",
+   "name": "0.96 寸 OLED（SSD1306）",
+   "category": "显示",
+   "sub": "",
+   "models": "SSD1306 128×64（I2C 4 针 / SPI 7 针）",
+   "aliases": [
+    "oled",
+    "ssd1306",
+    "0.96",
+    "屏幕",
+    "显示屏",
+    "i2c oled"
+   ],
+   "interface": "I2C（地址 0x3C / 0x3D）或 SPI",
+   "supply": "3.3–5 V（模块自带稳压，以模块丝印为准）",
+   "logic": "3.3 V",
+   "wiring": "VCC、GND、SCL、SDA",
+   "notes": [
+    "1.3 寸外观相似的屏多为 SH1106，显存列偏移 2，用 SSD1306 程序会花屏"
+   ],
+   "source": "Solomon Systech SSD1306 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "oled",
+   "doc": "0.96 寸 OLED（SSD1306，128×64）"
+  },
+  {
+   "id": "lcd1602",
+   "name": "LCD1602 字符屏",
+   "category": "显示",
+   "sub": "",
+   "models": "HD44780 兼容 16×2",
+   "aliases": [
+    "lcd1602",
+    "1602",
+    "hd44780",
+    "液晶",
+    "字符屏"
+   ],
+   "interface": "并口（4 位 / 8 位）；带 PCF8574 转接板时为 I2C",
+   "supply": "5 V",
+   "logic": "5 V（3.3 V 单片机写入一般可用，读忙标志需注意电平）",
+   "wiring": "RS、RW、E、D4–D7，V0 接电位器调对比度",
+   "notes": [
+    "不显示多半是 V0 对比度没调"
+   ],
+   "source": "Hitachi HD44780U 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "lcd1602",
+   "doc": "LCD1602（HD44780）"
+  },
+  {
+   "id": "tft_spi",
+   "name": "TFT 彩屏（ST7735 / ST7789 / ILI9341）",
+   "category": "显示",
+   "sub": "",
+   "models": "ST7735S 1.8″、ST7789 1.3″/1.54″、ILI9341 2.4″/2.8″",
+   "aliases": [
+    "tft",
+    "st7735",
+    "st7789",
+    "ili9341",
+    "彩屏",
+    "lcd 彩屏"
+   ],
+   "interface": "SPI",
+   "supply": "3.3 V（部分模块可 5 V 供电）",
+   "logic": "3.3 V",
+   "wiring": "SCK、MOSI、CS、DC、RST、BL",
+   "notes": [
+    "不同驱动 IC 初始化序列不同，按屏幕实际 IC 选程序"
+   ],
+   "source": "各驱动 IC 数据手册（Sitronix / ILITEK）",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "TFT 彩屏（ST7735 / ST7789 / ILI9341，SPI）"
+  },
+  {
+   "id": "dht11",
+   "name": "DHT11 / DHT22 温湿度",
+   "category": "传感器",
+   "sub": "温湿度",
+   "models": "DHT11、DHT22（AM2302）",
+   "aliases": [
+    "dht11",
+    "dht22",
+    "am2302",
+    "温湿度",
+    "humidity"
+   ],
+   "interface": "单总线（专有时序）",
+   "supply": "3.3–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、DATA（4.7–10 kΩ 上拉）、GND",
+   "notes": [
+    "两次读取间隔 DHT11 ≥ 1 s、DHT22 ≥ 2 s"
+   ],
+   "source": "Aosong DHT11 / AM2302 说明书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "dht11",
+   "doc": "DHT11 / DHT22 温湿度（单总线）"
+  },
+  {
+   "id": "ds18b20",
+   "name": "DS18B20 温度",
+   "category": "传感器",
+   "sub": "温度",
+   "models": "DS18B20（TO-92 / 防水探头）",
+   "aliases": [
+    "ds18b20",
+    "18b20",
+    "温度",
+    "单总线",
+    "onewire",
+    "1-wire"
+   ],
+   "interface": "1-Wire",
+   "supply": "3.0–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "DQ 接 4.7 kΩ 上拉",
+   "notes": [
+    "12 位转换最长 750 ms"
+   ],
+   "source": "Maxim / ADI DS18B20 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "ds18b20",
+   "doc": "DS18B20 温度（单总线）"
+  },
+  {
+   "id": "hcsr04",
+   "name": "HC-SR04 超声波测距",
+   "category": "传感器",
+   "sub": "测距",
+   "models": "HC-SR04（5 V）；3.3 V 版本有 RCWL-9610 等",
+   "aliases": [
+    "hcsr04",
+    "hc-sr04",
+    "sr04",
+    "超声波",
+    "测距",
+    "ultrasonic"
+   ],
+   "interface": "Trig / Echo 脉冲",
+   "supply": "5 V",
+   "logic": "Echo 输出 5 V：接 3.3 V 单片机要分压",
+   "wiring": "VCC、Trig、Echo、GND",
+   "notes": [
+    "Echo 高电平时间 ×声速 /2 = 距离"
+   ],
+   "source": "模块厂家说明书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "hcsr04",
+   "doc": "HC-SR04 超声波测距"
+  },
+  {
+   "id": "mpu6050",
+   "name": "MPU6050 六轴姿态（加速度 + 陀螺仪）",
+   "category": "传感器",
+   "sub": "姿态",
+   "models": "MPU-6050（GY-521 模块）",
+   "aliases": [
+    "mpu6050",
+    "mpu-6050",
+    "gy-521",
+    "gy521",
+    "六轴",
+    "陀螺仪",
+    "加速度计",
+    "姿态",
+    "imu",
+    "gyro"
+   ],
+   "interface": "I2C（0x68；AD0 接高为 0x69）",
+   "supply": "模块 3.3–5 V（板载 LDO）；芯片 VDD 2.375–3.46 V",
+   "logic": "3.3 V",
+   "wiring": "VCC、GND、SCL、SDA；INT 可接中断",
+   "notes": [
+    "上电默认睡眠，写 PWR_MGMT_1=0 唤醒",
+    "WHO_AM_I（0x75）读到 0x68"
+   ],
+   "source": "InvenSense MPU-6000/MPU-6050 Product Specification Rev 3.4、Register Map Rev 4.2",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "mpu6050",
+   "doc": "MPU6050 六轴（I2C）"
+  },
+  {
+   "id": "bh1750",
+   "name": "BH1750 光照",
+   "category": "传感器",
+   "sub": "光照",
+   "models": "BH1750FVI（GY-30 / GY-302 模块）",
+   "aliases": [
+    "bh1750",
+    "gy-30",
+    "gy30",
+    "gy-302",
+    "光照",
+    "光强",
+    "lux"
+   ],
+   "interface": "I2C（ADDR 低 0x23 / 高 0x5C）",
+   "supply": "模块 3.3–5 V",
+   "logic": "3.3 V",
+   "wiring": "VCC、GND、SCL、SDA、ADDR",
+   "notes": [
+    "高分辨率模式单次测量约 120 ms"
+   ],
+   "source": "ROHM BH1750FVI 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "bh1750",
+   "doc": "BH1750 光照（I2C）"
+  },
+  {
+   "id": "aht20",
+   "name": "AHT20 温湿度",
+   "category": "传感器",
+   "sub": "温湿度",
+   "models": "AHT20（常与 BMP280 做在一块板上）",
+   "aliases": [
+    "aht20",
+    "aht10",
+    "aht21",
+    "温湿度"
+   ],
+   "interface": "I2C（0x38）",
+   "supply": "2.2–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、SCL、SDA",
+   "notes": [
+    "上电后等 40 ms 再读状态"
+   ],
+   "source": "Aosong AHT20 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "aht20",
+   "doc": "AHT20 温湿度（I2C）"
+  },
+  {
+   "id": "bmp280",
+   "name": "BMP280 气压 / 温度",
+   "category": "传感器",
+   "sub": "气压",
+   "models": "BMP280（注意与 BME280 区分）",
+   "aliases": [
+    "bmp280",
+    "bme280",
+    "气压",
+    "海拔",
+    "pressure"
+   ],
+   "interface": "I2C（0x76 / 0x77）或 SPI",
+   "supply": "模块 3.3 V（部分带 LDO 可 5 V）",
+   "logic": "3.3 V",
+   "wiring": "VCC、GND、SCL、SDA；SDO 选地址",
+   "notes": [
+    "芯片 ID：BMP280=0x58，BME280=0x60"
+   ],
+   "source": "Bosch BMP280 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "bmp280",
+   "doc": "BMP280 气压 / 温度（I2C / SPI）"
+  },
+  {
+   "id": "at24c02",
+   "name": "AT24C02 EEPROM",
+   "category": "存储",
+   "sub": "",
+   "models": "AT24C02（256 字节）",
+   "aliases": [
+    "at24c02",
+    "24c02",
+    "eeprom",
+    "存储"
+   ],
+   "interface": "I2C（0x50–0x57，由 A0–A2 决定）",
+   "supply": "1.7–5.5 V（视型号）",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、SCL、SDA、WP",
+   "notes": [
+    "页写 8 字节，写完等 5 ms"
+   ],
+   "source": "Microchip AT24C02C 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "at24c02",
+   "doc": "AT24C02 EEPROM（I2C）"
+  },
+  {
+   "id": "ir_rx_nec",
+   "name": "红外接收头 + 遥控（NEC）",
+   "category": "通信",
+   "sub": "红外遥控",
+   "models": "HS0038B、VS1838B（38 kHz 一体化接收头）",
+   "aliases": [
+    "红外",
+    "红外接收",
+    "红外遥控",
+    "ir",
+    "ir receiver",
+    "vs1838",
+    "hs0038",
+    "nec",
+    "遥控器"
+   ],
+   "interface": "数字解调输出（低电平有效）",
+   "supply": "2.7–5.5 V（视型号）",
+   "logic": "与供电相同",
+   "wiring": "OUT 接外部中断 / 输入捕获引脚",
+   "notes": [
+    "不同于红外避障 / 循迹 / 人体感应模块，那些是另外的器件，见对应条目"
+   ],
+   "source": "Vishay TSOP / HS0038 系列数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "ir_nec",
+   "doc": "红外接收头（HS0038 / VS1838B）+ NEC 遥控"
+  },
+  {
+   "id": "servo",
+   "name": "SG90 / MG996R 舵机",
+   "category": "执行器",
+   "sub": "",
+   "models": "SG90（9 g）、MG996R",
+   "aliases": [
+    "舵机",
+    "sg90",
+    "mg996r",
+    "servo"
+   ],
+   "interface": "50 Hz PWM，0.5–2.5 ms 脉宽",
+   "supply": "4.8–6 V（单独供电）",
+   "logic": "3.3 V PWM 一般可驱动",
+   "wiring": "红 VCC、棕 GND、橙 信号",
+   "notes": [
+    "不要用单片机板 5 V 直接带多个舵机"
+   ],
+   "source": "模块厂家说明书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "servo",
+   "doc": "SG90 舵机"
+  },
+  {
+   "id": "tb6612",
+   "name": "TB6612FNG 双路电机驱动",
+   "category": "执行器",
+   "sub": "",
+   "models": "TB6612FNG",
+   "aliases": [
+    "tb6612",
+    "电机驱动",
+    "motor driver",
+    "直流电机"
+   ],
+   "interface": "PWM + 方向 IO",
+   "supply": "VM ≤ 15 V，VCC 2.7–5.5 V",
+   "logic": "与 VCC 相同",
+   "wiring": "PWMA/AIN1/AIN2、PWMB/BIN1/BIN2、STBY 拉高",
+   "notes": [
+    "STBY 忘记拉高电机不转"
+   ],
+   "source": "Toshiba TB6612FNG 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "tb6612",
+   "doc": "TB6612FNG 双路电机驱动"
+  },
+  {
+   "id": "l298n",
+   "name": "L298N 电机驱动",
+   "category": "执行器",
+   "sub": "",
+   "models": "L298N 模块",
+   "aliases": [
+    "l298n",
+    "l298",
+    "电机驱动"
+   ],
+   "interface": "PWM（ENA/ENB）+ IN1–IN4",
+   "supply": "电机 5–35 V；逻辑 5 V",
+   "logic": "5 V（3.3 V 高电平通常可识别）",
+   "wiring": "IN1–IN4、ENA/ENB（去掉跳帽接 PWM）",
+   "notes": [
+    "压降约 2 V，发热大"
+   ],
+   "source": "ST L298 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "L298N 电机驱动"
+  },
+  {
+   "id": "stepper_28byj",
+   "name": "28BYJ-48 步进电机 + ULN2003",
+   "category": "执行器",
+   "sub": "",
+   "models": "28BYJ-48（5 V）+ ULN2003 驱动板",
+   "aliases": [
+    "28byj",
+    "28byj-48",
+    "uln2003",
+    "步进电机",
+    "stepper"
+   ],
+   "interface": "4 路 IO（四相八拍）",
+   "supply": "5 V",
+   "logic": "3.3 / 5 V",
+   "wiring": "IN1–IN4",
+   "notes": [
+    "减速比约 1:64，转一圈约 4096 拍（八拍）"
+   ],
+   "source": "模块厂家说明书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "28BYJ-48 步进电机 + ULN2003"
+  },
+  {
+   "id": "relay",
+   "name": "继电器模块",
+   "category": "执行器",
+   "sub": "",
+   "models": "1 / 2 / 4 路 5 V 继电器模块（光耦隔离 / 不隔离）",
+   "aliases": [
+    "继电器",
+    "relay"
+   ],
+   "interface": "IO（高 / 低电平触发看模块跳线）",
+   "supply": "5 V（线圈）",
+   "logic": "3.3 V 触发需确认模块是否支持",
+   "wiring": "IN、VCC、GND；JD-VCC 隔离供电",
+   "notes": [
+    "控制市电注意安全"
+   ],
+   "source": "模块厂家说明书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "继电器模块"
+  },
+  {
+   "id": "ws2812",
+   "name": "WS2812B 灯带",
+   "category": "执行器",
+   "sub": "",
+   "models": "WS2812B",
+   "aliases": [
+    "ws2812",
+    "ws2812b",
+    "neopixel",
+    "灯带",
+    "rgb"
+   ],
+   "interface": "单线 800 kHz 时序",
+   "supply": "5 V",
+   "logic": "高电平需 ≥ 0.7×VDD（3.3 V 驱动 5 V 灯带可能不稳，可加电平转换）",
+   "wiring": "DIN、5 V、GND",
+   "notes": [
+    "每颗满白约 60 mA"
+   ],
+   "source": "Worldsemi WS2812B 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "ws2812",
+   "doc": "WS2812B 灯带"
+  },
+  {
+   "id": "hc05",
+   "name": "HC-05 / HC-06 蓝牙串口（经典蓝牙 SPP）",
+   "category": "通信",
+   "sub": "经典蓝牙",
+   "models": "HC-05（主从一体）、HC-06（仅从机）",
+   "aliases": [
+    "蓝牙",
+    "bluetooth",
+    "hc05",
+    "hc-05",
+    "hc06",
+    "hc-06",
+    "spp",
+    "蓝牙串口"
+   ],
+   "interface": "UART（透传）",
+   "supply": "模块底板 3.6–6 V；核心板 3.3 V",
+   "logic": "RX 为 3.3 V，5 V 单片机 TX 建议分压",
+   "wiring": "TXD↔RXD 交叉，EN / KEY 进 AT 模式",
+   "notes": [
+    "经典蓝牙 SPP：苹果手机不支持，需用 BLE 模块",
+    "AT 指令以模块厂家手册为准"
+   ],
+   "source": "模块厂家说明书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "HC-05 / HC-06 蓝牙串口"
+  },
+  {
+   "id": "esp01s_at",
+   "name": "ESP8266 / ESP-01S（AT 固件）",
+   "category": "通信",
+   "sub": "",
+   "models": "ESP-01S",
+   "aliases": [
+    "esp8266",
+    "esp-01",
+    "esp-01s",
+    "wifi",
+    "at 固件"
+   ],
+   "interface": "UART（AT 指令）",
+   "supply": "3.3 V，峰值电流约 300 mA",
+   "logic": "3.3 V（不耐 5 V）",
+   "wiring": "TX、RX、EN 拉高、3V3 独立供电",
+   "notes": [
+    "供电不足会反复重启"
+   ],
+   "source": "Espressif ESP8266 AT 指令集",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "ESP8266 / ESP-01S（AT 固件）"
+  },
+  {
+   "id": "w25q",
+   "name": "W25Q 系列 SPI Flash",
+   "category": "存储",
+   "sub": "",
+   "models": "W25Q32 / W25Q64 / W25Q128",
+   "aliases": [
+    "w25q",
+    "w25q64",
+    "w25q128",
+    "spi flash",
+    "flash"
+   ],
+   "interface": "SPI",
+   "supply": "2.7–3.6 V",
+   "logic": "3.3 V",
+   "wiring": "CS、CLK、DI、DO、WP、HOLD",
+   "notes": [
+    "写前先擦除（扇区 4 KB）"
+   ],
+   "source": "Winbond W25Q64JV 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "W25Q 系列 SPI Flash（W25Q64 等）"
+  },
+  {
+   "id": "nrf24l01",
+   "name": "NRF24L01 2.4 GHz 无线",
+   "category": "通信",
+   "sub": "",
+   "models": "nRF24L01+（含 PA+LNA 版本）",
+   "aliases": [
+    "nrf24l01",
+    "nrf24",
+    "2.4g",
+    "无线"
+   ],
+   "interface": "SPI",
+   "supply": "1.9–3.6 V（不能接 5 V）",
+   "logic": "IO 耐 5 V（以手册为准）",
+   "wiring": "CE、CSN、SCK、MOSI、MISO、IRQ",
+   "notes": [
+    "电源处并 10 µF 电容，PA 版电流更大"
+   ],
+   "source": "Nordic nRF24L01+ Product Specification",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "NRF24L01 2.4 GHz"
+  },
+  {
+   "id": "key",
+   "name": "按键",
+   "category": "输入",
+   "sub": "",
+   "models": "轻触按键",
+   "aliases": [
+    "按键",
+    "key",
+    "button",
+    "消抖"
+   ],
+   "interface": "IO",
+   "supply": "—",
+   "logic": "—",
+   "wiring": "一端接 IO（上拉），一端接 GND",
+   "notes": [
+    "机械抖动 5–20 ms"
+   ],
+   "source": "—",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": "key",
+   "doc": "按键"
+  },
+  {
+   "id": "keypad4x4",
+   "name": "4×4 矩阵键盘",
+   "category": "输入",
+   "sub": "",
+   "models": "4×4 薄膜 / 按键矩阵",
+   "aliases": [
+    "矩阵键盘",
+    "4x4",
+    "keypad"
+   ],
+   "interface": "8 路 IO 行列扫描",
+   "supply": "—",
+   "logic": "—",
+   "wiring": "4 行 + 4 列",
+   "notes": [
+    "行输出、列输入上拉，逐行扫描"
+   ],
+   "source": "—",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "4×4 矩阵键盘"
+  },
+  {
+   "id": "ec11",
+   "name": "旋转编码器（EC11）",
+   "category": "输入",
+   "sub": "",
+   "models": "EC11",
+   "aliases": [
+    "编码器",
+    "ec11",
+    "encoder",
+    "旋钮"
+   ],
+   "interface": "A / B 正交 + 按键",
+   "supply": "—",
+   "logic": "—",
+   "wiring": "A、B 接 IO（上拉），C 接 GND",
+   "notes": [
+    "STM32 可用定时器编码器模式"
+   ],
+   "source": "ALPS EC11 规格书",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": "旋转编码器（EC11）"
+  },
+  {
+   "id": "ir_obstacle",
+   "name": "红外避障模块（FC-51 类）",
+   "category": "传感器",
+   "sub": "红外避障",
+   "models": "红外对管 + LM393 比较器（FC-51 等）",
+   "aliases": [
+    "红外避障",
+    "避障",
+    "fc-51",
+    "fc51",
+    "ir obstacle",
+    "红外对管"
+   ],
+   "interface": "数字输出（检测到障碍物时低电平，模块上有指示灯）",
+   "supply": "3.3–5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、OUT；电位器调检测距离",
+   "notes": [
+    "距离受物体颜色和环境光影响，一般只有几厘米",
+    "黑色物体反射弱，可能检测不到"
+   ],
+   "source": "TI LM393 数据手册；模块厂家说明",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "tcrt5000",
+   "name": "TCRT5000 红外循迹",
+   "category": "传感器",
+   "sub": "红外循迹",
+   "models": "TCRT5000 反射式光电传感器（单路 / 多路循迹板）",
+   "aliases": [
+    "循迹",
+    "红外循迹",
+    "tcrt5000",
+    "巡线",
+    "line tracking"
+   ],
+   "interface": "数字输出（LM393 比较）或模拟输出",
+   "supply": "3.3–5 V（模块）",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、DO / AO",
+   "notes": [
+    "检测距离约 1–8 mm（以数据手册为准），装得离地面太高会失灵",
+    "黑线吸收红外：输出电平随模块电路而定，先实测"
+   ],
+   "source": "Vishay TCRT5000 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "hcsr501",
+   "name": "HC-SR501 人体红外（热释电）",
+   "category": "传感器",
+   "sub": "人体感应",
+   "models": "HC-SR501（BISS0001 + 热释电传感器）",
+   "aliases": [
+    "人体感应",
+    "人体红外",
+    "热释电",
+    "pir",
+    "hc-sr501",
+    "sr501",
+    "hcsr501"
+   ],
+   "interface": "数字输出（有人时高电平）",
+   "supply": "4.5–20 V（直流）",
+   "logic": "输出高电平约 3.3 V",
+   "wiring": "VCC、OUT、GND；两个电位器调延时和灵敏度，跳线选可重复触发",
+   "notes": [
+    "上电后约 1 分钟初始化，期间可能误触发",
+    "对静止的人不敏感，只检测移动"
+   ],
+   "source": "BISS0001 数据手册；HC-SR501 模块说明",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "ir_tx",
+   "name": "红外发射管（遥控发射）",
+   "category": "执行器",
+   "sub": "红外遥控",
+   "models": "940 nm 红外 LED（如 IR333）+ 三极管驱动",
+   "aliases": [
+    "红外发射",
+    "红外 led",
+    "ir led",
+    "ir transmitter",
+    "遥控发射"
+   ],
+   "interface": "38 kHz 载波（定时器 PWM）调制",
+   "supply": "取决于驱动电路",
+   "logic": "—",
+   "wiring": "PWM 引脚 → 三极管 → 红外 LED + 限流电阻",
+   "notes": [
+    "单片机 IO 直接驱动电流不够，距离很近",
+    "发码格式与接收端协议（NEC 等）一致"
+   ],
+   "source": "Everlight IR333 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "hm10",
+   "name": "HM-10 BLE 蓝牙 4.0",
+   "category": "通信",
+   "sub": "低功耗蓝牙（BLE）",
+   "models": "HM-10（TI CC2541）",
+   "aliases": [
+    "hm10",
+    "hm-10",
+    "ble",
+    "蓝牙4.0",
+    "低功耗蓝牙",
+    "cc2541",
+    "bluetooth le"
+   ],
+   "interface": "UART 透传（BLE GATT 服务）",
+   "supply": "模块底板 3.3–6 V；核心板 3.3 V",
+   "logic": "3.3 V",
+   "wiring": "TXD↔RXD 交叉",
+   "notes": [
+    "BLE，不是经典蓝牙：电脑 / 安卓的\"蓝牙串口\"SPP 应用连不上，需要 BLE 调试 App",
+    "市面上有很多兼容板（固件不同），AT 指令以实际模块手册为准"
+   ],
+   "source": "TI CC2541 数据手册；HM-10 模块手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "jdy31",
+   "name": "JDY-31 蓝牙串口（SPP）",
+   "category": "通信",
+   "sub": "经典蓝牙",
+   "models": "JDY-31",
+   "aliases": [
+    "jdy31",
+    "jdy-31",
+    "蓝牙",
+    "spp",
+    "蓝牙串口"
+   ],
+   "interface": "UART 透传（经典蓝牙 SPP）",
+   "supply": "3.6–6 V（底板）",
+   "logic": "3.3 V",
+   "wiring": "TXD↔RXD 交叉",
+   "notes": [
+    "只做从机；苹果手机不支持 SPP"
+   ],
+   "source": "JDY-31 模块手册（深圳嘉达优）",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "esp32_ble",
+   "name": "ESP32 自带蓝牙（经典蓝牙 + BLE）",
+   "category": "通信",
+   "sub": "片上蓝牙",
+   "models": "ESP32（经典蓝牙 + BLE）、ESP32-S3 / C3（只有 BLE）",
+   "aliases": [
+    "esp32 蓝牙",
+    "esp32 ble",
+    "bluetooth serial"
+   ],
+   "interface": "片上",
+   "supply": "—",
+   "logic": "—",
+   "wiring": "无需外接模块",
+   "notes": [
+    "ESP32-S3 / C3 / C6 没有经典蓝牙，不能用 BluetoothSerial（SPP）"
+   ],
+   "source": "Espressif ESP32 / ESP32-S3 / ESP32-C3 技术规格书",
+   "platforms": "ESP32",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "sht30",
+   "name": "SHT30 温湿度",
+   "category": "传感器",
+   "sub": "温湿度",
+   "models": "SHT30 / SHT31（GY-SHT30 模块）",
+   "aliases": [
+    "sht30",
+    "sht31",
+    "sht3x",
+    "温湿度"
+   ],
+   "interface": "I2C（0x44；ADDR 接高 0x45）",
+   "supply": "2.15–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、SCL、SDA",
+   "notes": [
+    "单次测量命令后要等待转换完成（高重复性约 15 ms）",
+    "数据带 CRC-8 校验"
+   ],
+   "source": "Sensirion SHT3x-DIS 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "max30102",
+   "name": "MAX30102 心率血氧",
+   "category": "传感器",
+   "sub": "生理信号",
+   "models": "MAX30102",
+   "aliases": [
+    "max30102",
+    "心率",
+    "血氧",
+    "spo2",
+    "heart rate"
+   ],
+   "interface": "I2C（0x57）",
+   "supply": "芯片 1.8 V 内核 + 3.3 V LED 电源；模块一般带稳压",
+   "logic": "模块 I2C 上拉电压以模块为准（有的上拉到 1.8 V）",
+   "wiring": "VIN、GND、SCL、SDA、INT",
+   "notes": [
+    "部分廉价模块 I2C 上拉到 1.8 V，接 5 V 单片机读不到",
+    "算法需要较高采样率和手指稳定接触"
+   ],
+   "source": "Maxim / ADI MAX30102 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "hx711",
+   "name": "HX711 称重（24 位 ADC）",
+   "category": "传感器",
+   "sub": "称重",
+   "models": "HX711 + 应变式称重传感器",
+   "aliases": [
+    "hx711",
+    "称重",
+    "压力传感器",
+    "load cell",
+    "电子秤"
+   ],
+   "interface": "两线串行（DOUT、PD_SCK，不是 I2C）",
+   "supply": "2.6–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "DT、SCK、VCC、GND；E+ E- A+ A- 接称重传感器",
+   "notes": [
+    "PD_SCK 高电平保持超过 60 µs 会进入掉电",
+    "脉冲数决定下一次的通道和增益（25/26/27 个）"
+   ],
+   "source": "Avia Semiconductor HX711 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "mq2",
+   "name": "MQ-2 烟雾 / 可燃气体",
+   "category": "传感器",
+   "sub": "气体",
+   "models": "MQ-2（MQ 系列：MQ-135 空气质量、MQ-7 一氧化碳等是不同传感器）",
+   "aliases": [
+    "mq2",
+    "mq-2",
+    "烟雾",
+    "可燃气体",
+    "气体传感器",
+    "mq135",
+    "mq-135"
+   ],
+   "interface": "模拟输出 AO + 比较器数字输出 DO",
+   "supply": "5 V（加热丝）",
+   "logic": "AO 最高接近 5 V，接 3.3 V ADC 要分压",
+   "wiring": "VCC 5 V、GND、AO / DO",
+   "notes": [
+    "加热丝电流较大，需要预热（首次使用建议长时间老化）",
+    "只能做趋势判断，不能当精确浓度计"
+   ],
+   "source": "Hanwei MQ-2 技术资料",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "soil_moisture",
+   "name": "电容式土壤湿度传感器",
+   "category": "传感器",
+   "sub": "环境",
+   "models": "Capacitive Soil Moisture Sensor v1.2",
+   "aliases": [
+    "土壤湿度",
+    "土壤",
+    "soil",
+    "soil moisture"
+   ],
+   "interface": "模拟输出",
+   "supply": "3.3–5.5 V（以模块为准）",
+   "logic": "AO 随供电变化",
+   "wiring": "VCC、GND、AOUT",
+   "notes": [
+    "湿度越高输出电压越低（电容式），需要自己标定干 / 湿两点",
+    "电阻式（叉子形）探针会电解腐蚀，长期使用选电容式"
+   ],
+   "source": "模块厂家说明",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "ina219",
+   "name": "INA219 电流 / 电压 / 功率",
+   "category": "传感器",
+   "sub": "电量",
+   "models": "INA219（模块常用 0.1 Ω 采样电阻）",
+   "aliases": [
+    "ina219",
+    "电流",
+    "功率",
+    "current sensor",
+    "电压测量"
+   ],
+   "interface": "I2C（0x40–0x4F，A0/A1 选择）",
+   "supply": "3.0–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、SCL、SDA；VIN+ / VIN- 串在被测电路中",
+   "notes": [
+    "总线电压最高 26 V",
+    "要先写校准寄存器，电流 / 功率寄存器才有值"
+   ],
+   "source": "TI INA219 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "acs712",
+   "name": "ACS712 霍尔电流",
+   "category": "传感器",
+   "sub": "电量",
+   "models": "ACS712-05B / 20A / 30A",
+   "aliases": [
+    "acs712",
+    "霍尔电流",
+    "电流传感器"
+   ],
+   "interface": "模拟输出（零电流时约 VCC/2）",
+   "supply": "4.5–5.5 V",
+   "logic": "AO 最高接近 5 V",
+   "wiring": "VCC 5 V、GND、OUT；被测电流串过螺丝端子",
+   "notes": [
+    "灵敏度：5A 版 185 mV/A，20A 版 100 mV/A，30A 版 66 mV/A",
+    "小电流测量噪声明显，需要多次平均"
+   ],
+   "source": "Allegro ACS712 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "adxl345",
+   "name": "ADXL345 三轴加速度",
+   "category": "传感器",
+   "sub": "姿态",
+   "models": "ADXL345（GY-291 模块）",
+   "aliases": [
+    "adxl345",
+    "gy-291",
+    "加速度",
+    "accelerometer"
+   ],
+   "interface": "I2C（SDO 接地 0x53，接高 0x1D）或 SPI",
+   "supply": "芯片 2.0–3.6 V（模块带稳压）",
+   "logic": "3.3 V",
+   "wiring": "VCC、GND、SCL、SDA、CS（I2C 时拉高）",
+   "notes": [
+    "DEVID（0x00）读到 0xE5",
+    "上电默认待机，写 POWER_CTL 的 Measure 位开始测量"
+   ],
+   "source": "Analog Devices ADXL345 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "qmc5883l",
+   "name": "电子罗盘（HMC5883L / QMC5883L）",
+   "category": "传感器",
+   "sub": "姿态",
+   "models": "GY-271 模块（新模块大多是 QMC5883L）",
+   "aliases": [
+    "罗盘",
+    "电子罗盘",
+    "hmc5883l",
+    "qmc5883l",
+    "gy-271",
+    "magnetometer",
+    "地磁"
+   ],
+   "interface": "I2C（HMC5883L 0x1E；QMC5883L 0x0D）",
+   "supply": "模块 3.3–5 V",
+   "logic": "3.3 V",
+   "wiring": "VCC、GND、SCL、SDA",
+   "notes": [
+    "同名 GY-271 模块芯片不同，寄存器完全不同：先扫描 I2C 地址判断",
+    "需要硬铁 / 软铁校准，靠近电机和铁件误差大"
+   ],
+   "source": "Honeywell HMC5883L 数据手册；QST QMC5883L 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "vl53l0x",
+   "name": "VL53L0X 激光测距（ToF）",
+   "category": "传感器",
+   "sub": "测距",
+   "models": "VL53L0X（GY-530 模块）",
+   "aliases": [
+    "vl53l0x",
+    "tof",
+    "激光测距",
+    "laser"
+   ],
+   "interface": "I2C（默认 0x29，可软件改地址）",
+   "supply": "芯片 2.6–3.5 V（模块带稳压）",
+   "logic": "模块以说明为准",
+   "wiring": "VCC、GND、SCL、SDA、XSHUT",
+   "notes": [
+    "量程约 2 m（受目标反射率和环境光影响）",
+    "多个同时使用：用 XSHUT 逐个上电并改地址",
+    "官方驱动是 ST 的 API（较大），不是简单寄存器读"
+   ],
+   "source": "ST VL53L0X 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "max6675",
+   "name": "MAX6675 K 型热电偶",
+   "category": "传感器",
+   "sub": "温度",
+   "models": "MAX6675 + K 型热电偶",
+   "aliases": [
+    "max6675",
+    "热电偶",
+    "k型",
+    "thermocouple",
+    "高温"
+   ],
+   "interface": "SPI（只读，SO / SCK / CS）",
+   "supply": "3.0–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、SCK、CS、SO",
+   "notes": [
+    "分辨率 0.25 ℃，测量 0–1024 ℃",
+    "两次读取间隔要大于转换时间（约 0.22 s）",
+    "已停产，新设计可考虑 MAX31855"
+   ],
+   "source": "Maxim MAX6675 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "ds3231",
+   "name": "DS3231 实时时钟",
+   "category": "存储",
+   "sub": "时钟",
+   "models": "DS3231（ZS-042 模块常带 AT24C32）",
+   "aliases": [
+    "ds3231",
+    "rtc",
+    "实时时钟",
+    "时钟模块",
+    "ds1307"
+   ],
+   "interface": "I2C（0x68；板载 AT24C32 为 0x57）",
+   "supply": "2.3–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、SCL、SDA；纽扣电池",
+   "notes": [
+    "时间寄存器是 BCD 码",
+    "ZS-042 模块的充电电路配不可充电 CR2032 有风险，可去掉充电电阻 / 二极管"
+   ],
+   "source": "Maxim / ADI DS3231 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "tm1637",
+   "name": "TM1637 四位数码管",
+   "category": "显示",
+   "sub": "数码管",
+   "models": "TM1637 4 位 0.56″ 数码管模块",
+   "aliases": [
+    "tm1637",
+    "数码管",
+    "7段",
+    "seven segment"
+   ],
+   "interface": "两线（CLK、DIO），类似 I2C 但没有地址，不能挂 I2C 总线",
+   "supply": "3.3–5 V",
+   "logic": "与供电相同",
+   "wiring": "CLK、DIO、VCC、GND",
+   "notes": [
+    "数据低位先发（LSB first），和 I2C 相反"
+   ],
+   "source": "Titan Micro TM1637 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "max7219",
+   "name": "MAX7219 点阵 / 数码管",
+   "category": "显示",
+   "sub": "点阵",
+   "models": "MAX7219 8×8 点阵（可级联）、8 位数码管",
+   "aliases": [
+    "max7219",
+    "点阵",
+    "8x8",
+    "led matrix",
+    "数码管"
+   ],
+   "interface": "三线串行（DIN、CLK、CS，兼容 SPI）",
+   "supply": "4.0–5.5 V",
+   "logic": "VIH 3.5 V：3.3 V 单片机驱动可能不稳，可加电平转换",
+   "wiring": "VCC、GND、DIN、CS、CLK；级联 DOUT→DIN",
+   "notes": [
+    "上电先关测试模式、设扫描位数和亮度",
+    "多个级联时 CS 拉低期间连续发 N×16 位"
+   ],
+   "source": "Maxim MAX7219 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "lcd12864",
+   "name": "LCD12864（ST7920）",
+   "category": "显示",
+   "sub": "点阵液晶",
+   "models": "12864 带中文字库（ST7920）",
+   "aliases": [
+    "12864",
+    "st7920",
+    "lcd12864",
+    "中文液晶"
+   ],
+   "interface": "并口或串口（PSB 选择）",
+   "supply": "5 V（也有 3.3 V 版本）",
+   "logic": "与供电相同",
+   "wiring": "串口模式：RS=CS、RW=SID、E=SCLK，PSB 接地",
+   "notes": [
+    "自带 GB2312 字库，可直接显示汉字",
+    "绘图模式与文字模式地址排列不同"
+   ],
+   "source": "Sitronix ST7920 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "oled_sh1106",
+   "name": "1.3 寸 OLED（SH1106）",
+   "category": "显示",
+   "sub": "OLED",
+   "models": "SH1106 128×64",
+   "aliases": [
+    "sh1106",
+    "1.3寸",
+    "1.3 oled",
+    "oled"
+   ],
+   "interface": "I2C / SPI",
+   "supply": "3.3–5 V（模块）",
+   "logic": "3.3 V",
+   "wiring": "同 SSD1306 模块",
+   "notes": [
+    "SH1106 显存 132 列，显示要偏移 2 列；没有 SSD1306 的水平寻址模式"
+   ],
+   "source": "Sino Wealth SH1106 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "joystick",
+   "name": "双轴摇杆",
+   "category": "输入",
+   "sub": "模拟输入",
+   "models": "PS2 摇杆模块（两个电位器 + 按键）",
+   "aliases": [
+    "摇杆",
+    "joystick",
+    "游戏杆"
+   ],
+   "interface": "两路模拟 + 一路按键",
+   "supply": "3.3–5 V",
+   "logic": "AO 随供电",
+   "wiring": "VRx、VRy 接 ADC，SW 接 IO（上拉）",
+   "notes": [
+    "中位不一定正好在一半，要标定死区"
+   ],
+   "source": "模块厂家说明",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "ttp223",
+   "name": "TTP223 电容触摸按键",
+   "category": "输入",
+   "sub": "触摸",
+   "models": "TTP223",
+   "aliases": [
+    "ttp223",
+    "触摸",
+    "touch"
+   ],
+   "interface": "数字输出",
+   "supply": "2.0–5.5 V",
+   "logic": "与供电相同",
+   "wiring": "VCC、GND、I/O",
+   "notes": [
+    "模块焊盘 A / B 跳线决定点动 / 自锁、高 / 低有效",
+    "上电约 0.5 s 内不要触摸（会自动校准）"
+   ],
+   "source": "Tontek TTP223 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "max485",
+   "name": "MAX485 RS-485",
+   "category": "通信",
+   "sub": "有线总线",
+   "models": "MAX485 / SP3485（3.3 V 版）",
+   "aliases": [
+    "rs485",
+    "485",
+    "max485",
+    "sp3485",
+    "modbus"
+   ],
+   "interface": "UART + 方向控制（DE / RE）",
+   "supply": "MAX485 5 V；SP3485 3.3 V",
+   "logic": "与供电相同",
+   "wiring": "RO→RX、DI←TX、DE 与 /RE 接一个 IO",
+   "notes": [
+    "半双工：发送前拉高 DE，发完最后一个字节（等 TC 标志）再拉低",
+    "长线两端加 120 Ω 终端电阻"
+   ],
+   "source": "Maxim MAX485 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "tja1050",
+   "name": "CAN 收发器（TJA1050 / SN65HVD230）",
+   "category": "通信",
+   "sub": "有线总线",
+   "models": "TJA1050（5 V）、SN65HVD230（3.3 V）",
+   "aliases": [
+    "can",
+    "tja1050",
+    "sn65hvd230",
+    "can总线"
+   ],
+   "interface": "CAN（单片机需有 CAN 控制器）",
+   "supply": "TJA1050 4.75–5.25 V；SN65HVD230 3.3 V",
+   "logic": "TJA1050 TXD 可接受 3.3 V（以手册为准）",
+   "wiring": "CAN_TX→TXD、CAN_RX←RXD、CANH / CANL",
+   "notes": [
+    "STM32F103 的 CAN 和 USB 共用 SRAM，不能同时用",
+    "总线两端各 120 Ω"
+   ],
+   "source": "NXP TJA1050、TI SN65HVD230 数据手册",
+   "platforms": "STM32 / ESP32（TWAI）",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "sx1278",
+   "name": "LoRa（SX1278 / Ra-02）",
+   "category": "通信",
+   "sub": "无线",
+   "models": "Ai-Thinker Ra-02（SX1278，433 MHz）",
+   "aliases": [
+    "lora",
+    "sx1278",
+    "ra-02",
+    "ra02",
+    "433"
+   ],
+   "interface": "SPI",
+   "supply": "3.3 V（不耐 5 V）",
+   "logic": "3.3 V",
+   "wiring": "NSS、SCK、MOSI、MISO、RESET、DIO0",
+   "notes": [
+    "不接天线发射可能损坏模块",
+    "双方频率、扩频因子、带宽、编码率要一致"
+   ],
+   "source": "Semtech SX1276/77/78/79 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "w5500",
+   "name": "W5500 以太网",
+   "category": "通信",
+   "sub": "有线网络",
+   "models": "W5500 模块",
+   "aliases": [
+    "w5500",
+    "以太网",
+    "ethernet",
+    "网口",
+    "tcp"
+   ],
+   "interface": "SPI（硬件 TCP/IP 协议栈）",
+   "supply": "3.3 V",
+   "logic": "IO 耐 5 V（以手册为准）",
+   "wiring": "SCS、SCLK、MOSI、MISO、RST、INT",
+   "notes": [
+    "先读 VERSIONR（0x0039）应为 0x04 检查 SPI 通信"
+   ],
+   "source": "WIZnet W5500 Datasheet",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "sim800l",
+   "name": "SIM800L GSM / GPRS",
+   "category": "通信",
+   "sub": "蜂窝",
+   "models": "SIM800L",
+   "aliases": [
+    "sim800",
+    "sim800l",
+    "gsm",
+    "短信",
+    "2g"
+   ],
+   "interface": "UART（AT 指令）",
+   "supply": "3.4–4.4 V，发射峰值电流可达 2 A",
+   "logic": "IO 2.8 V 级（以手册为准），接 5 V 单片机要电平转换",
+   "wiring": "VCC（大电流电源 + 大电容）、GND、TXD、RXD",
+   "notes": [
+    "供电不足会反复重启——最常见问题",
+    "国内很多地区 2G 网络已退网或逐步退网，使用前确认当地网络"
+   ],
+   "source": "SIMCom SIM800L 硬件设计手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "sdcard",
+   "name": "Micro SD 卡模块",
+   "category": "存储",
+   "sub": "存储卡",
+   "models": "Micro SD 卡槽模块（带 / 不带电平转换）",
+   "aliases": [
+    "sd卡",
+    "sd",
+    "tf卡",
+    "micro sd",
+    "fatfs"
+   ],
+   "interface": "SPI 模式（或 SDIO）",
+   "supply": "模块 5 V 版带 LDO；裸卡槽 3.3 V",
+   "logic": "3.3 V",
+   "wiring": "CS、SCK、MOSI、MISO",
+   "notes": [
+    "初始化阶段 SPI 时钟要低于 400 kHz",
+    "文件系统一般用 FatFs"
+   ],
+   "source": "SD Association Physical Layer Simplified Specification",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "buzzer",
+   "name": "蜂鸣器（有源 / 无源）",
+   "category": "执行器",
+   "sub": "发声",
+   "models": "有源蜂鸣器、无源蜂鸣器模块",
+   "aliases": [
+    "蜂鸣器",
+    "buzzer",
+    "有源蜂鸣器",
+    "无源蜂鸣器"
+   ],
+   "interface": "IO（有源）/ PWM（无源）",
+   "supply": "3.3–5 V",
+   "logic": "模块一般用三极管驱动，低电平或高电平触发看模块",
+   "wiring": "VCC、GND、I/O",
+   "notes": [
+    "有源：给电平就响，音调固定",
+    "无源：需要 PWM，频率决定音调"
+   ],
+   "source": "模块厂家说明",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "a4988",
+   "name": "A4988 步进电机驱动",
+   "category": "执行器",
+   "sub": "步进",
+   "models": "A4988（DRV8825 引脚相似但参数不同）",
+   "aliases": [
+    "a4988",
+    "drv8825",
+    "步进驱动",
+    "42步进",
+    "stepper driver"
+   ],
+   "interface": "STEP / DIR 脉冲",
+   "supply": "VMOT 8–35 V；逻辑 VDD 3–5.5 V",
+   "logic": "与 VDD 相同",
+   "wiring": "STEP、DIR、EN；MS1–MS3 选细分；RESET 与 SLEEP 短接",
+   "notes": [
+    "先调 Vref 限流再接电机",
+    "VMOT 并 100 µF 电容，不要带电插拔电机"
+   ],
+   "source": "Allegro A4988 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  },
+  {
+   "id": "mos_irf520",
+   "name": "MOS 管驱动模块（IRF520 / 逻辑电平 MOS）",
+   "category": "执行器",
+   "sub": "功率开关",
+   "models": "IRF520 模块；逻辑电平可选 IRLZ44N、AO3400 等",
+   "aliases": [
+    "mos",
+    "mos管",
+    "irf520",
+    "水泵",
+    "电磁阀",
+    "pwm调速"
+   ],
+   "interface": "IO / PWM",
+   "supply": "负载电源单独供电",
+   "logic": "IRF520 需要约 10 V 栅压才能充分导通，3.3 V 驱动发热严重",
+   "wiring": "SIG、VCC、GND；负载接 V+ / V-",
+   "notes": [
+    "感性负载（电机、电磁阀）要并续流二极管"
+   ],
+   "source": "Vishay IRF520 数据手册",
+   "platforms": "STM32 / 51 / ESP32 / Arduino",
+   "driver": null,
+   "doc": null
+  }
+ ]
+}

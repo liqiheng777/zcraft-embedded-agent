@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""模拟的 OpenOCD 命令行（仅用于测试）：program 命令把固件交给虚拟开发板 vboard.py。
+<dir> 下的标记文件模拟故障：no_probe（没有调试器）、wrong_target（IDCODE 不对）、no_target（连不上芯片）、verify_fail（写入校验失败）。
+输出格式参照 OpenOCD 0.12 的真实输出（只模拟判断结果需要的行）。"""
+import json, os, re, socket, sys
+D = os.environ.get('ZC_VBOARD_DIR', '/tmp/vboard')
+a = sys.argv[1:]
+flag = lambda n: os.path.exists(os.path.join(D, n))
+err = sys.stderr.write
+if '--version' in a or '-v' in a:
+    err('Open On-Chip Debugger 0.12.0+dev (ZCraft 测试替身)\n'); sys.exit(0)
+err('Open On-Chip Debugger 0.12.0+dev (ZCraft 测试替身)\nLicensed under GNU GPL v2\n')
+if flag('no_probe'):
+    err('Error: open failed\n'); sys.exit(1)
+err('Info : STLINK V2J37S7 (API v2) VID:PID 0483:3748\nInfo : Target voltage: 3.25\n')
+cmds = ' '.join(a[i + 1] for i, x in enumerate(a) if x == '-c' and i + 1 < len(a))
+if flag('no_target'):
+    err('Error: init mode failed (unable to connect to the target)\n'); sys.exit(1)
+if flag('wrong_target') and 'CPUTAPID 0' not in cmds:
+    err('Warn : UNEXPECTED idcode: 0x2ba01477\nError: expected 1 of 1: 0x1ba01477\n'); sys.exit(1)
+err('Info : [stm32f1x.cpu] Cortex-M3 r1p1 processor detected\n')
+m = re.search(r'program\s+"?([^"]+?)"?\s+verify', cmds)
+if not m:
+    sys.exit(0)   # init / shutdown：只检查能否打开调试器
+f = m.group(1)
+if not os.path.isfile(f):
+    err('Error: couldn\'t open ' + f + '\n'); sys.exit(1)
+if flag('verify_fail'):
+    err('** Programming Started **\nError: checksum mismatch - attempting binary compare\n** Verify Failed **\n'); sys.exit(1)
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+try:
+    s.connect(os.path.join(D, 'ctl.sock'))
+except OSError:
+    err('Error: init mode failed (unable to connect to the target)\n'); sys.exit(1)
+s.sendall((json.dumps({'op': 'flash', 'file': os.path.abspath(f)}) + '\n').encode())
+resp = json.loads(s.makefile().readline() or '{}')
+if not resp.get('ok'):
+    err('Error: ' + str(resp.get('error')) + '\n'); sys.exit(1)
+err('** Programming Started **\nInfo : device id = 0x20036410\nInfo : flash size = 128 KiB\n** Programming Finished **\n** Verify Started **\n** Verified OK **\n** Resetting Target **\nshutdown command invoked\n')
+sys.exit(0)

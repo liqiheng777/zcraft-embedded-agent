@@ -1,0 +1,11 @@
+{
+  "id": "stm32f1",
+  "name": "STM32F1 芯片支持（ZCraft 内置）",
+  "note": "供 ZCraft 内置 GCC 编译路线使用。原样取自官方仓库，未修改源文件。",
+  "components": [
+    { "name": "CMSIS Core(M) 头文件", "version": "CMSIS 5.9.0（Core 5.6）", "source": "https://github.com/ARM-software/CMSIS_5", "commit": "55b19837f5703e418ca37894d5745b1dc05e4c91", "license": "Apache-2.0", "path": "CMSIS" },
+    { "name": "STM32F1 CMSIS 设备包（头文件、GCC 启动文件、system_stm32f1xx.c）", "version": "V4.3.5", "source": "https://github.com/STMicroelectronics/cmsis_device_f1", "commit": "c8e9a4a4f16b6d2cb2a2083cbe5161025280fb22", "license": "Apache-2.0", "path": "Device" },
+    { "name": "STM32F1 HAL / LL 驱动", "version": "V1.1.10", "source": "https://github.com/STMicroelectronics/stm32f1xx_hal_driver", "commit": "3dbdb4e288b3fd60d3d24967c1aac0d892a0f9f4", "license": "BSD-3-Clause", "path": "HAL" }
+  ],
+  "not_included": "ST 标准外设库（STM32F10x_StdPeriph_Driver，stm32f10x.h）不在其中：使用标准库的工程需要工程目录里自带库源码，或使用 Keil 路线"
+}

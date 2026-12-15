@@ -1,0 +1,63 @@
+ZCraft
+Copyright 2026 ZCraft contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Separate dependency NOT covered by this license
+-------------------------------------------------------------------------------
+
+Claude Agent SDK (@anthropic-ai/claude-agent-sdk)
+  (c) Anthropic PBC. All rights reserved.
+  Installed from npm as a dependency; it is not included in this repository.
+  Use is subject to Anthropic's legal agreements:
+  https://code.claude.com/docs/en/legal-and-compliance
+  If you redistribute builds of ZCraft that bundle this package, you are
+  responsible for complying with those terms.
+
+-------------------------------------------------------------------------------
+Third-party components included in this repository
+-------------------------------------------------------------------------------
+
+app/src/packs/stm32f1/CMSIS      CMSIS Core(M) 5.9.0 - Arm Limited - Apache-2.0
+app/src/packs/stm32f1/Device     STM32F1 CMSIS device files V4.3.5 - STMicroelectronics - Apache-2.0
+app/src/packs/stm32f1/HAL        STM32F1 HAL / LL drivers V1.1.10 - STMicroelectronics - BSD-3-Clause
+                                 (license files are kept next to each component; files unmodified)
+
+app/src/vendor/7zip              7-Zip standalone console (7za), from the npm package 7zip-bin 5.2.0
+                                 Copyright Igor Pavlov - GNU LGPL (+ unRAR restriction), see LICENSE.txt
+
+app/src/renderer/vendor/pdfjs    PDF.js - Mozilla Foundation - Apache-2.0
+  standard_fonts                 Foxit fonts (BSD-style, see LICENSE_FOXIT), Liberation fonts (SIL OFL 1.1, see LICENSE_LIBERATION)
+  cmaps                          Adobe CMaps - Adobe Systems - BSD-3-Clause (see cmaps/LICENSE)
+app/src/renderer/vendor/katex    KaTeX 0.16.22 - Khan Academy and contributors - MIT
+app/src/renderer/vendor/marked.js      marked - Christopher Jeffrey and contributors - MIT
+app/src/renderer/vendor/purify.js      DOMPurify - Cure53 and contributors - MPL-2.0 OR Apache-2.0
+app/src/renderer/vendor/highlight.js   highlight.js - Ivan Sagalaev and contributors - BSD-3-Clause
+app/src/renderer/vendor/diff.js        jsdiff - Kevin Decker and contributors - BSD-3-Clause
+
+app/src/sdkindex                 Symbol indexes generated from public SDK sources
+                                 (STM32 HAL: BSD-3-Clause; Zephyr: Apache-2.0; ESP-IDF: Apache-2.0;
+                                 FreeRTOS kernel: MIT). They contain identifiers and signatures only.
+
+-------------------------------------------------------------------------------
+Runtime dependencies installed from npm (not included in this repository)
+-------------------------------------------------------------------------------
+
+Electron (MIT), serialport (MIT), adm-zip (MIT), zod (MIT), and their
+transitive dependencies; see app/package-lock.json.
+
+-------------------------------------------------------------------------------
+External programs (downloaded on request from their official releases or
+detected on the user's machine; invoked as separate processes, not linked)
+-------------------------------------------------------------------------------
+
+GNU Arm Embedded Toolchain / xPack arm-none-eabi-gcc (GPL-3.0 with runtime
+exception), OpenOCD (GPL-2.0), GDB (GPL-3.0), pyOCD (Apache-2.0), Python
+(PSF), SDCC (GPL-2.0 with exceptions), stcgal (MIT), arduino-cli (GPL-3.0),
+avrdude (GPL-2.0), sigrok-cli (GPL-3.0), clang-tidy / LLVM (Apache-2.0 WITH
+LLVM-exception), Cppcheck (GPL-3.0), Keil MDK / C51 (commercial, installed by
+the user), QEMU (GPL-2.0, tests only).
+
+Chip packs are built by the user from vendor sources and keep the vendors'
+licenses (see docs/CHIP_PACKS.md).

@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""模拟的 OpenOCD 调试服务器（仅用于测试 ZCraft 的在线调试 / RTT 流程，不代表真实硬件）。
+
+按真实 OpenOCD 的参数工作：-c "gdb_port N"、-c "tcl_port T"、-c "rtt setup ..."、-c "rtt server start P 0"。
+  GDB 端口：把 GDB 的连接转发给 QEMU 的 gdbstub（环境变量 ZC_QEMU_GDB=host:port），
+            monitor 命令（qRcmd，如 reset halt / resume）直接回答 OK，不转发给 QEMU。
+  TCL 端口：rtt start 第一次回答"没找到控制块"，之后回答找到（模拟程序还没运行到 zc_rtt_init）；
+            文件 ZC_VBOARD_DIR/rtt_never 存在时一直找不到。
+  RTT 端口：rtt start 成功后，每 0.2 秒发一行 "RTT tick N"；收到的数据回显为 "RTT echo: ..."。
+  ZC_VBOARD_DIR/no_probe 存在时模拟没有调试器（输出 OpenOCD 的真实报错后退出）。
+"""
+import os, socket, sys, threading, time
+
+D = os.environ.get('ZC_VBOARD_DIR', '/tmp/vboard')
+args = sys.argv[1:]
+cmds = [args[i + 1] for i, a in enumerate(args) if a == '-c' and i + 1 < len(args)]
+err = sys.stderr.write
+err('Open On-Chip Debugger 0.12.0+dev (ZCraft 测试替身)\n')
+if '--version' in args or '-v' in args:
+    sys.exit(0)
+os.makedirs(D, exist_ok=True)
+with open(os.path.join(D, 'openocd-debug.args'), 'w') as f:
+    f.write('\n'.join(args))
+if os.path.exists(os.path.join(D, 'no_probe')):
+    err('Error: open failed\n'); sys.stderr.flush(); sys.exit(1)
+err('Info : STLINK V2J37S7 (API v2) VID:PID 0483:3748\nInfo : Target voltage: 3.25\nInfo : stm32f4x.cpu: Cortex-M4 r0p1 processor detected\n')
+
+def opt(prefix):
+    for c in cmds:
+        if c.startswith(prefix):
+            return c[len(prefix):].strip()
+    return None
+
+gdb_port = opt('gdb_port ')
+tcl_port = int(opt('tcl_port ') or 0)
+rtt_srv = opt('rtt server start ')
+rtt_port = int(rtt_srv.split()[0]) if rtt_srv else 0
+qemu = os.environ.get('ZC_QEMU_GDB', '')
+rtt_started = threading.Event()
+tcl_calls = [0]
+lock = threading.Lock()
+
+def checksum(p):
+    return '%02x' % (sum(p.encode()) & 0xff)
+
+def serve_gdb(port):
+    s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('127.0.0.1', port)); s.listen(4)
+    err('Info : Listening on port %d for gdb connections\n' % port)
+    while True:
+        c, _ = s.accept()
+        threading.Thread(target=proxy, args=(c,), daemon=True).start()
+
+def proxy(c):
+    if not qemu:
+        c.close(); return
+    h, p = qemu.split(':')
+    u = socket.create_connection((h, int(p)))
+    noack = [False]
+    def up():  # QEMU → GDB
+        try:
+            while True:
+                d = u.recv(65536)
+                if not d: break
+                c.sendall(d)
+        except OSError: pass
+        try: c.close()
+        except OSError: pass
+    threading.Thread(target=up, daemon=True).start()
+    buf = b''
+    try:
+        while True:
+            d = c.recv(65536)
+            if not d: break
+            buf += d
+            out = b''
+            while buf:
+                if buf[:1] == b'$':
+                    end = buf.find(b'#')
+                    if end < 0 or len(buf) < end + 3: break
+                    pkt = buf[:end + 3]; buf = buf[end + 3:]
+                    body = pkt[1:end].decode('latin1')
+                    if body.startswith('QStartNoAckMode'): noack[0] = True
+                    if body.startswith('qRcmd,'):
+                        cmd = bytes.fromhex(body[6:]).decode('latin1')
+                        err('Info : monitor %s\n' % cmd)
+                        reply = '$OK#' + checksum('OK')
+                        c.sendall((b'' if noack[0] else b'+') + reply.encode())
+                        continue
+                    out += pkt
+                else:
+                    out += buf[:1]; buf = buf[1:]
+            if out: u.sendall(out)
+    except OSError: pass
+    try: u.close()
+    except OSError: pass
+
+def serve_tcl(port):
+    s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('127.0.0.1', port)); s.listen(8)
+    while True:
+        c, _ = s.accept()
+        threading.Thread(target=tcl_client, args=(c,), daemon=True).start()
+
+def tcl_client(c):
+    buf = b''
+    try:
+        while True:
+            d = c.recv(4096)
+            if not d: break
+            buf += d
+            while b'\x1a' in buf:
+                cmd, buf = buf.split(b'\x1a', 1)
+                cmd = cmd.decode().strip()
+                if cmd == 'rtt start':
+                    tcl_calls[0] += 1
+                    if os.path.exists(os.path.join(D, 'rtt_never')) or tcl_calls[0] < 2:
+                        r = 'rtt: No control block found'
+                    else:
+                        r = 'rtt: Searching for control block \'SEGGER RTT\'\nrtt: Control block found at 0x20000058'
+                        rtt_started.set()
+                elif cmd == 'rtt channels':
+                    r = 'Channels: up=1, down=1\nUp-channels:\n0: Terminal 1024 0\n' if rtt_started.is_set() else ''
+                elif cmd == 'shutdown':
+                    c.sendall(b'shutdown command invoked\x1a'); os._exit(0)
+                else:
+                    r = ''
+                c.sendall(r.encode() + b'\x1a')
+    except OSError: pass
+
+def serve_rtt(port):
+    s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('127.0.0.1', port)); s.listen(2)
+    while True:
+        c, _ = s.accept()
+        threading.Thread(target=rtt_client, args=(c,), daemon=True).start()
+
+def rtt_client(c):
+    def rx():
+        try:
+            while True:
+                d = c.recv(4096)
+                if not d: break
+                c.sendall(b'RTT echo: ' + d.strip() + b'\r\n')
+        except OSError: pass
+    threading.Thread(target=rx, daemon=True).start()
+    n = 0
+    try:
+        while True:
+            if rtt_started.is_set():
+                n += 1
+                c.sendall(('RTT tick %d T=25.%d\r\n' % (n, n % 10)).encode())
+            time.sleep(0.2)
+    except OSError: pass
+
+if gdb_port and gdb_port != 'disabled':
+    threading.Thread(target=serve_gdb, args=(int(gdb_port),), daemon=True).start()
+if tcl_port:
+    threading.Thread(target=serve_tcl, args=(tcl_port,), daemon=True).start()
+if rtt_port:
+    threading.Thread(target=serve_rtt, args=(rtt_port,), daemon=True).start()
+sys.stderr.flush()
+while True:
+    time.sleep(1)

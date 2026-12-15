@@ -1,0 +1,142 @@
+[
+ {
+  "name": "需求确认卡片：一张卡片集中确认",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "卡片里有\"关于你\"（第一次问经验和预算）和待确认问题，推荐值已选好并标\"推荐\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "卡片里能展开看 AI 整理的明确需求和隐含需求（带验收标准）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "\"关于你\"没选时提示，不提交",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "卡片确认后变成一行摘要",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "确认后生成编号清单（R1…），来源区分用户说的 / 用户确认 / 隐含",
+  "ok": true,
+  "detail": "{\n  \"ok\": true,\n  \"round\": 1,\n  \"requirements\": [\n    {\n      \"id\": \"R1\",\n      \"title\": \"手机上能看到水温\",\n      \"content\": \"\",\n      \"acceptance\": \"手机上每分钟刷新一次水温，误差不超过 0.5 ℃\",\n      \"source\": \"user_said\",\n "
+ },
+ {
+  "name": "用户改成\"电池 + 每秒上报 + WiFi\"后检测到冲突并给出取舍",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "需求存进项目的开发要求（独立验收按它核对）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "经验和预算记进个人资料，以后不再问",
+  "ok": true,
+  "detail": "{\"experience\":\"刚入门（第一次做）\",\"budget\":\"100 元以内\"}"
+ },
+ {
+  "name": "无人值守：不弹卡片，按推荐值确认并明确标注",
+  "ok": true,
+  "detail": "{\n  \"ok\": true,\n  \"round\": 1,\n  \"auto_confirmed\": \"无人值守：用户不在，全部按推荐值确认；最后的报告里要列出这些推荐值，请用户回来后核对\",\n  \"requirements\": [\n    {\n      \"id\": \"R1\",\n      \"title\": \"手机上能"
+ },
+ {
+  "name": "无人值守自动确认的需求不写成\"用户确认\"存进项目",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "选择题：多选题标\"可多选\"，推荐的两项都选中；每题都有\"不确定，想多了解\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "标了不确定的问题，AI 解释选项后第二轮再问（只问没定的）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "第二轮确认后合并：保留第一轮的多选结果（含 pH），加上 4G，清单完整",
+  "ok": true,
+  "detail": "{\n  \"ok\": true,\n  \"round\": 2,\n  \"requirements\": [\n    {\n      \"id\": \"R1\",\n      \"title\": \"需要监测哪些量：水温、水位、pH\",\n      \"content\": \"\",\n      \"acceptance\": \"实现方案按\\\"水温、水位、pH\\\"设计，说明里写明\",\n      \"source\": \"user_confirmed\",\n      \"priority\": \"normal\"\n    },\n    {\n      \"id\": \"R2\",\n      \"title\": \"设备用什么方式联网：4G（"
+ },
+ {
+  "name": "物料预算：每样器件有淘宝、拼多多搜索链接和参考价，总价和预算比较",
+  "ok": true,
+  "detail": "{\n  \"rows\": [\n    {\n      \"name\": \"STM32F103C8T6 最小系统板\",\n      \"spec\": \"\",\n      \"qty\": 1,\n      \"unit_price\": \"10~22 元\",\n      \"subtotal\": \"10~22 元\",\n      \"priced\": true,\n      \"matched\": \"STM32F103"
+ },
+ {
+  "name": "物料清单存成 CSV（Excel 可打开）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "资源计划检查通过并保存（.zcraft/resource-plan.json）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "代码生成器写入 zc_gen：串口、GPIO、CRC、环形缓冲区、zc_board",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "AI 收到完成回复",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "架构设计在独立会话里做：没有工具、看不到开发对话",
+  "ok": true,
+  "detail": "[{\"isolated\":\"arch\",\"tools\":0,\"sawDev\":false},{\"isolated\":\"arch_review\",\"tools\":0,\"sawDev\":false},{\"isolated\":\"arch\",\"tools\":0,\"sawDev\":false},{\"isolated\":\"arch_review\",\"tools\":0,\"sawDev\":false}]"
+ },
+ {
+  "name": "反向审查发现阻塞问题后修订一次，再审一次",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "方案带版本号存进项目，结果里是修订后的方案",
+  "ok": true,
+  "detail": "{\n  \"ok\": true,\n  \"version\": 1,\n  \"saved\": \".zcraft/arch/plan-v1.json\",\n  \"plan\": {\n    \"summary\": \"串口中断收进环形缓冲区，主循环解析命令\",\n    \"modules\": [\n      {\n        \"name\": \"uart_rx\",\n        \"responsibility\": "
+ },
+ {
+  "name": "硬件研究：提取和复核是两个独立会话",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "程序核对原文：编造的摘录被发现；地址核对通过；电压有分歧且阻塞",
+  "ok": true,
+  "detail": "{\n  \"ok\": true,\n  \"subject\": \"SSD1306\",\n  \"pages_used\": [\n    1,\n    2\n  ],\n  \"specs\": [\n    {\n      \"item\": \"I2C 地址\",\n      \"value\": \"0x3C\",\n      \"page\": 2,\n      \"status\": \"known\",\n      \"quote\": \""
+ },
+ {
+  "name": "规格存进项目（.zcraft/hw-specs）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "插件页：没装的工具有\"安装\"或\"去官网安装\"，以及\"已安装，指定位置\"；已装的能打开所在文件夹",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "指定位置后显示\"已安装 · 你指定的位置\"，可以取消指定",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "取消指定后回到未安装",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "platform": "stm32_hal",
+  "name": "STM32 HAL/LL",
+  "updated": "2026-12-04",
+  "sources": [
+    { "id": "um_hal", "title": "ST：各系列 STM32 HAL/LL 驱动说明（例如 UM1725 STM32F4 HAL and low-layer drivers）", "url": "https://www.st.com/en/embedded-software/stm32cube-mcu-mpu-packages.html" },
+    { "id": "pm0214", "title": "ST PM0214：STM32 Cortex-M4 编程手册（中断优先级、NVIC）", "url": "https://www.st.com/resource/en/programming_manual/pm0214-stm32-cortexm4-mcus-and-mpus-programming-manual-stmicroelectronics.pdf" }
+  ],
+  "rules": [
+    { "id": "HAL-ISR-NO-DELAY", "kind": "hard", "when": "isr|interrupt|中断|callback|回调|IRQHandler", "text": "中断服务函数和 HAL 回调（HAL_xxx_Callback、xxx_IRQHandler）里不要调用 HAL_Delay 或任何忙等延时：HAL_Delay 依赖 SysTick 中断，在优先级不低于 SysTick 的中断里会永远等下去。中断里只置标志、拷数据，耗时处理放到主循环或任务。", "source": "um_hal", "check": { "type": "isr_forbid", "calls": ["HAL_Delay", "osDelay", "vTaskDelay"] } },
+    { "id": "HAL-CLK-BEFORE-INIT", "kind": "hard", "when": "gpio|uart|usart|spi|i2c|tim|adc|dma|外设|初始化", "text": "外设初始化前先开时钟：__HAL_RCC_GPIOx_CLK_ENABLE()、__HAL_RCC_USARTx_CLK_ENABLE() 等；用 CubeMX 生成的工程放在 HAL_xxx_MspInit 里。", "source": "um_hal" },
+    { "id": "HAL-CHECK-STATUS", "kind": "advice", "when": "", "text": "HAL 函数返回 HAL_StatusTypeDef（HAL_OK / HAL_ERROR / HAL_BUSY / HAL_TIMEOUT），初始化和收发要检查返回值，失败时进入明确的错误处理（Error_Handler 或返回错误码），不要静默忽略。", "source": "um_hal" },
+    { "id": "HAL-TIMEOUT", "kind": "advice", "when": "uart|i2c|spi|transmit|receive|收发|超时", "text": "阻塞式收发（HAL_UART_Transmit、HAL_I2C_Master_Receive 等）用有限超时值，不要用 HAL_MAX_DELAY，否则总线异常时程序会卡死。", "source": "um_hal" },
+    { "id": "HAL-IT-DMA-BUFFER", "kind": "hard", "when": "_it\\(|_dma\\(|中断方式|dma", "text": "中断 / DMA 方式的收发（HAL_xxx_IT、HAL_xxx_DMA）在完成回调触发前，缓冲区必须一直有效：不要用函数内的局部数组作缓冲区，改用全局 / static 缓冲区。", "source": "um_hal" },
+    { "id": "HAL-VOLATILE-SHARED", "kind": "hard", "when": "isr|interrupt|中断|callback|回调|flag|标志", "text": "在中断 / 回调里写、在主循环里读的变量要声明为 volatile；多字节数据在主循环里读取时要关中断或用原子操作，避免读到一半被改。", "source": "pm0214", "check": { "type": "isr_shared_volatile" } },
+    { "id": "HAL-NVIC-PRIO-RTOS", "kind": "conditional", "when": "freertos|rtos|cmsis_os|osThread", "text": "与 FreeRTOS 一起用时：调用 FromISR API 的中断，其优先级数值必须不小于 configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY（数值越大优先级越低）；HAL 时基要改用 SysTick 以外的定时器（CubeMX 会提示）。", "source": "pm0214" },
+    { "id": "HAL-USER-CODE", "kind": "advice", "when": "cubemx|\\.ioc|user code", "text": "CubeMX 生成的文件里，自己的代码写在 /* USER CODE BEGIN */ 和 /* USER CODE END */ 之间，否则重新生成时会被覆盖。", "source": "um_hal" },
+    { "id": "HAL-WFI-LOWPOWER", "kind": "conditional", "when": "低功耗|sleep|stop|standby|low.?power", "text": "进入 STOP 模式后唤醒时系统时钟会回到 HSI，需要重新配置时钟（SystemClock_Config）；进入低功耗前挂起 SysTick（HAL_SuspendTick），唤醒后恢复。", "source": "um_hal" },
+    { "id": "HAL-IWDG", "kind": "conditional", "when": "watchdog|iwdg|wwdg|看门狗", "text": "独立看门狗（IWDG）一旦启动无法停止；喂狗（HAL_IWDG_Refresh）放在主循环里能证明程序正常运行的位置，不要放在定时器中断里无条件喂狗。", "source": "um_hal" }
+  ]
+}

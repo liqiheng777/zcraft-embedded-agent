@@ -1,0 +1,92 @@
+{
+ "platform": "freertos",
+ "name": "FreeRTOS",
+ "updated": "2026-12-04",
+ "sources": [
+  {
+   "id": "frt_api",
+   "title": "FreeRTOS 官方文档：Kernel API 参考（Task、Queue、Semaphore、FromISR 规则），freertos.org → Documentation → Kernel → API Reference",
+   "url": "https://www.freertos.org/"
+  },
+  {
+   "id": "frt_cm",
+   "title": "FreeRTOS 官方文档：Running the RTOS on a ARM Cortex-M Core（中断优先级配置），freertos.org → Documentation",
+   "url": "https://www.freertos.org/"
+  }
+ ],
+ "rules": [
+  {
+   "id": "FRT-FROMISR",
+   "kind": "hard",
+   "when": "isr|interrupt|中断|irqhandler|callback|回调",
+   "text": "在中断里只能调用以 FromISR 结尾的 API（xQueueSendFromISR、xSemaphoreGiveFromISR、xTaskNotifyFromISR、xTimerStartFromISR），并用 portYIELD_FROM_ISR(xHigherPriorityTaskWoken) 结束；中断里不能调用任何会阻塞的 API。",
+   "source": "frt_api",
+   "check": {
+    "type": "isr_forbid",
+    "calls": [
+     "xQueueSend",
+     "xQueueSendToBack",
+     "xQueueSendToFront",
+     "xQueueReceive",
+     "xSemaphoreGive",
+     "xSemaphoreTake",
+     "xTaskNotifyGive",
+     "xTaskNotify",
+     "vTaskDelay",
+     "vTaskDelayUntil",
+     "xTimerStart",
+     "xEventGroupSetBits"
+    ]
+   }
+  },
+  {
+   "id": "FRT-ISR-PRIORITY",
+   "kind": "hard",
+   "when": "isr|interrupt|中断|nvic|priority|优先级",
+   "text": "Cortex-M 上，调用 FromISR API 的中断优先级（数值）必须不高于 configMAX_SYSCALL_INTERRUPT_PRIORITY 允许的范围（即数值不小于 configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY），否则会破坏内核数据结构；configASSERT 打开时会断言失败。",
+   "source": "frt_cm"
+  },
+  {
+   "id": "FRT-NO-RETURN",
+   "kind": "hard",
+   "when": "task|任务|xtaskcreate",
+   "text": "任务函数不能 return；需要结束时调用 vTaskDelete(NULL)。",
+   "source": "frt_api"
+  },
+  {
+   "id": "FRT-CHECK-CREATE",
+   "kind": "advice",
+   "when": "xtaskcreate|xqueuecreate|xsemaphorecreate|create",
+   "text": "xTaskCreate 要判断返回值是否为 pdPASS；xQueueCreate / xSemaphoreCreateX 要判断返回值是否为 NULL（堆不够时会失败）。",
+   "source": "frt_api"
+  },
+  {
+   "id": "FRT-MUTEX-VS-BINARY",
+   "kind": "advice",
+   "when": "mutex|互斥|semaphore|信号量|共享",
+   "text": "保护共享资源用互斥量（xSemaphoreCreateMutex，带优先级继承），任务间 / 中断到任务的事件通知用二值信号量或任务通知；互斥量不能在中断里使用。",
+   "source": "frt_api"
+  },
+  {
+   "id": "FRT-TIMEOUT",
+   "kind": "advice",
+   "when": "take|receive|wait|等待",
+   "text": "xQueueReceive / xSemaphoreTake 等等待操作优先使用有限超时（pdMS_TO_TICKS(n)），超时分支要有处理；确需永久等待时才用 portMAX_DELAY。",
+   "source": "frt_api"
+  },
+  {
+   "id": "FRT-CRITICAL-SHORT",
+   "kind": "advice",
+   "when": "critical|临界|taskenter",
+   "text": "taskENTER_CRITICAL / taskEXIT_CRITICAL 包住的代码要尽量短，不能在临界区里调用会阻塞的 API；中断里用 taskENTER_CRITICAL_FROM_ISR。",
+   "source": "frt_api"
+  },
+  {
+   "id": "FRT-STACK-WORDS",
+   "kind": "conditional",
+   "when": "xtaskcreate|stack|栈",
+   "text": "原生 FreeRTOS 的 xTaskCreate 栈深度单位是字（StackType_t），不是字节（ESP-IDF 除外）；开发阶段打开 configCHECK_FOR_STACK_OVERFLOW 并用 uxTaskGetStackHighWaterMark 检查余量。",
+   "source": "frt_api"
+  }
+ ]
+}

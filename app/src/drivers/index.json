@@ -1,0 +1,519 @@
+{
+ "drivers": [
+  {
+   "id": "common",
+   "name": "平台移植层 zc_port",
+   "category": "基础",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "common/zc_port.h",
+    "common/zc_port.c"
+   ],
+   "deps": [],
+   "desc": "所有模块共用：微秒延时、计时、类型定义。在工程宏定义里选择 ZC_PLATFORM_HAL / ZC_PLATFORM_STD / ZC_PLATFORM_C51",
+   "wiring": "无",
+   "hidden": true,
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "soft_i2c",
+   "name": "软件 I2C",
+   "category": "通信",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "soft_i2c/soft_i2c.h",
+    "soft_i2c/soft_i2c.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "任意两个 IO 模拟 I2C，带寄存器读写和总线扫描",
+   "wiring": "SCL、SDA 开漏输出 + 上拉（模块一般自带）",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "oled",
+   "name": "0.96 寸 OLED（SSD1306 I2C）",
+   "category": "显示",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "oled_ssd1306/oled.h",
+    "oled_ssd1306/oled.c"
+   ],
+   "deps": [
+    "common",
+    "soft_i2c"
+   ],
+   "desc": "128×64 OLED，显示字符、字符串、数字；6×8 字体",
+   "wiring": "GND-GND，VCC-3.3V，SCL/SDA 接软件 I2C 引脚（默认 PB6/PB7，51 默认 P2.0/P2.1）",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "lcd1602",
+   "name": "LCD1602 液晶（4 线）",
+   "category": "显示",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "lcd1602/lcd1602.h",
+    "lcd1602/lcd1602.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "HD44780 字符屏，4 线模式，省 IO",
+   "wiring": "RS、E、D4–D7 接 IO；RW 接地；V0 接电位器调对比度",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "dht11",
+   "name": "DHT11 / DHT22 温湿度",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "dht11/dht11.h",
+    "dht11/dht11.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "单总线温湿度读取，带校验和错误码",
+   "wiring": "DATA 接 IO（开漏 + 上拉），VCC 3.3–5V",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "ds18b20",
+   "name": "DS18B20 温度",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "ds18b20/ds18b20.h",
+    "ds18b20/ds18b20.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "单总线数字温度，精度 0.0625 ℃",
+   "wiring": "DQ 接 IO，并接 4.7k 上拉到 VCC",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "hcsr04",
+   "name": "HC-SR04 超声波测距",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "hcsr04/hcsr04.h",
+    "hcsr04/hcsr04.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "测距结果单位 mm，带超时保护",
+   "wiring": "VCC 5V；Trig 推挽输出；Echo 输入（3.3V 单片机建议分压）",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "mpu6050",
+   "name": "MPU6050 六轴姿态",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "mpu6050/mpu6050.h",
+    "mpu6050/mpu6050.c"
+   ],
+   "deps": [
+    "common",
+    "soft_i2c"
+   ],
+   "desc": "读取三轴加速度、三轴角速度和温度原始值",
+   "wiring": "I2C，地址 0x68；AD0 接地",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "bh1750",
+   "name": "BH1750 光照",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "bh1750/bh1750.h",
+    "bh1750/bh1750.c"
+   ],
+   "deps": [
+    "common",
+    "soft_i2c"
+   ],
+   "desc": "光照强度，单位 lux",
+   "wiring": "I2C，地址 0x23；ADDR 接地",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "key",
+   "name": "按键消抖（单击 / 双击 / 长按）",
+   "category": "输入",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "key/key.h",
+    "key/key.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "非阻塞按键状态机，10 ms 调用一次",
+   "wiring": "按键一端接 IO（上拉输入），另一端接地",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "ir_nec",
+   "name": "红外遥控解码（NEC）",
+   "category": "输入",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "ir_nec/ir_nec.h",
+    "ir_nec/ir_nec.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "在下降沿中断中喂入时间间隔即可解码",
+   "wiring": "接收头 OUT 接外部中断引脚",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "servo",
+   "name": "舵机 SG90 / MG996R",
+   "category": "执行器",
+   "platforms": [
+    "HAL"
+   ],
+   "files": [
+    "servo_pwm/servo.h",
+    "servo_pwm/servo.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "定时器 PWM 控制角度 0–180°",
+   "wiring": "信号线接 PWM 引脚，舵机单独 5V 供电并共地",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "tb6612",
+   "name": "TB6612 双电机驱动",
+   "category": "执行器",
+   "platforms": [
+    "HAL"
+   ],
+   "files": [
+    "tb6612/tb6612.h",
+    "tb6612/tb6612.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "两路直流电机调速、正反转、刹车",
+   "wiring": "PWMA/PWMB 接 PWM，AIN/BIN 接 IO，STBY 接高电平",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "ws2812",
+   "name": "WS2812B 彩灯（PWM + DMA）",
+   "category": "执行器",
+   "platforms": [
+    "HAL"
+   ],
+   "files": [
+    "ws2812/ws2812.h",
+    "ws2812/ws2812.c"
+   ],
+   "deps": [
+    "common"
+   ],
+   "desc": "任意颜色控制，DMA 发送不占 CPU",
+   "wiring": "DIN 接定时器 PWM 引脚（默认 PA8），5V 单独供电",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "aht20",
+   "name": "AHT20 温湿度",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "aht20/aht20.h",
+    "aht20/aht20.c"
+   ],
+   "deps": [
+    "common",
+    "soft_i2c"
+   ],
+   "desc": "温度（0.1 ℃）和湿度（0.1 %RH），带 CRC 校验",
+   "wiring": "I2C，地址 0x38；上电后等 40 ms 再初始化",
+   "verify": {
+    "level": "host_logic",
+    "note": "主机逻辑测试通过：用模拟 I2C 器件验证命令顺序和数值换算（含 32 位运算模拟），并用 arm-none-eabi-gcc（Cortex-M3）编译通过。尚未在真实芯片和真实器件上运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST",
+     "HOST-32bit",
+     "ARM-GCC-CM3(编译)"
+    ],
+    "test": "test/drivers-host"
+   }
+  },
+  {
+   "id": "bmp280",
+   "name": "BMP280 气压 / 温度",
+   "category": "传感器",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "bmp280/bmp280.h",
+    "bmp280/bmp280.c"
+   ],
+   "deps": [
+    "common",
+    "soft_i2c"
+   ],
+   "desc": "气压（Pa）和温度（0.01 ℃），使用数据手册的 32 位定点补偿公式",
+   "wiring": "I2C，SDO 接地地址 0x76（接 VCC 为 0x77）；CSB 接 VCC",
+   "verify": {
+    "level": "host_logic",
+    "note": "主机逻辑测试通过：用模拟 I2C 器件验证命令顺序和数值换算（含 32 位运算模拟），并用 arm-none-eabi-gcc（Cortex-M3）编译通过。尚未在真实芯片和真实器件上运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST",
+     "HOST-32bit",
+     "ARM-GCC-CM3(编译)"
+    ],
+    "test": "test/drivers-host"
+   }
+  },
+  {
+   "id": "at24c02",
+   "name": "AT24C02 EEPROM",
+   "category": "存储",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "at24c02/at24c02.h",
+    "at24c02/at24c02.c"
+   ],
+   "deps": [
+    "common",
+    "soft_i2c"
+   ],
+   "desc": "256 字节掉电保存，自动按 8 字节页拆分写入并等待写周期",
+   "wiring": "I2C，A0–A2 接地地址 0x50；WP 接地",
+   "verify": {
+    "level": "host_logic",
+    "note": "主机逻辑测试通过：用模拟 I2C 器件验证命令顺序和数值换算（含 32 位运算模拟），并用 arm-none-eabi-gcc（Cortex-M3）编译通过。尚未在真实芯片和真实器件上运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST",
+     "HOST-32bit",
+     "ARM-GCC-CM3(编译)"
+    ],
+    "test": "test/drivers-host"
+   }
+  },
+  {
+   "id": "retarget",
+   "name": "printf 串口重定向",
+   "category": "基础",
+   "platforms": [
+    "HAL",
+    "STD",
+    "C51"
+   ],
+   "files": [
+    "uart_printf/retarget.c"
+   ],
+   "deps": [],
+   "desc": "让 printf 输出到串口，配合 ZCraft 串口助手调试",
+   "wiring": "USART1 TX 接 USB-TTL 的 RX",
+   "verify": {
+    "level": "host_syntax",
+    "note": "主机 GCC 语法检查通过（HOST 分支）。尚未在目标芯片上编译或运行。",
+    "at": "2026-11-29",
+    "platforms_checked": [
+     "HOST"
+    ]
+   }
+  },
+  {
+   "id": "rtt",
+   "name": "RTT 调试日志 zc_rtt",
+   "category": "调试",
+   "platforms": [
+    "HAL",
+    "STD"
+   ],
+   "files": [
+    "rtt/zc_rtt.h",
+    "rtt/zc_rtt.c"
+   ],
+   "deps": [],
+   "desc": "通过 ST-Link / DAP-Link / J-Link 输出日志，不占用串口、不用接 USB 转串口。与 SEGGER RTT 控制块格式兼容（ZCraft 自写的精简实现）。zc_rtt_printf 打印，zc_rtt_getc 读电脑发来的字节；没接调试器时数据丢弃，不会卡住程序",
+   "wiring": "只需要调试器的 SWDIO / SWCLK / GND（和下载程序的接线相同）",
+   "verify": {
+    "level": "emulated",
+    "note": "在 QEMU 模拟的 Cortex-M4（STM32F405）上运行，ZCraft 按 SEGGER RTT 格式读出了输出内容；尚未在真实芯片和调试器上验证。",
+    "at": "2026-11-30",
+    "platforms_checked": [
+     "QEMU netduinoplus2"
+    ]
+   }
+  }
+ ]
+}

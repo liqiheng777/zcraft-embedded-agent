@@ -1,0 +1,615 @@
+{
+ "chips": [
+  {
+   "id": "stm32f103c8",
+   "name": "STM32F103C8T6",
+   "family": "STM32F1",
+   "core": "Cortex-M3",
+   "ide": "Keil MDK",
+   "pack": "STM32F1xx_DFP",
+   "aliases": [
+    "stm32f103c8",
+    "f103c8",
+    "c8t6",
+    "bluepill",
+    "blue pill",
+    "stm32f103cb",
+    "f103"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stm32f103ze",
+   "name": "STM32F103ZET6",
+   "family": "STM32F1",
+   "core": "Cortex-M3",
+   "ide": "Keil MDK",
+   "pack": "STM32F1xx_DFP",
+   "aliases": [
+    "stm32f103ze",
+    "f103ze",
+    "zet6",
+    "stm32f103ve",
+    "vet6 f103",
+    "战舰",
+    "精英板"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103ze.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stm32f103rc",
+   "name": "STM32F103RCT6",
+   "family": "STM32F1",
+   "core": "Cortex-M3",
+   "ide": "Keil MDK",
+   "pack": "STM32F1xx_DFP",
+   "aliases": [
+    "stm32f103rc",
+    "f103rc",
+    "rct6",
+    "stm32f103rct6",
+    "stm32f103re",
+    "f103re"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103rc.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 ST 数据手册 DS5792、参考手册 RM0008 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "stm32f407",
+   "name": "STM32F407ZGT6 / VET6",
+   "family": "STM32F4",
+   "core": "Cortex-M4F",
+   "ide": "Keil MDK",
+   "pack": "STM32F4xx_DFP",
+   "aliases": [
+    "stm32f407",
+    "f407",
+    "zgt6",
+    "f407vet6",
+    "f407zg",
+    "探索者"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f407zg.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stm32f411",
+   "name": "STM32F411CEU6",
+   "family": "STM32F4",
+   "core": "Cortex-M4F",
+   "ide": "Keil MDK",
+   "pack": "STM32F4xx_DFP",
+   "aliases": [
+    "stm32f411",
+    "f411",
+    "blackpill",
+    "black pill",
+    "ceu6",
+    "stm32f411ce",
+    "f411ce"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f411ce.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stm32f401",
+   "name": "STM32F401CCU6 / CEU6",
+   "family": "STM32F4",
+   "core": "Cortex-M4F",
+   "ide": "Keil MDK",
+   "pack": "STM32F4xx_DFP",
+   "aliases": [
+    "stm32f401",
+    "f401",
+    "stm32f401cc",
+    "stm32f401ce",
+    "f401ccu6",
+    "f401ceu6",
+    "blackpill f401"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f401cc.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 ST 数据手册 DS9716 / DS10086、参考手册 RM0368 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "stm32f030",
+   "name": "STM32F030F4P6",
+   "family": "STM32F0",
+   "core": "Cortex-M0",
+   "ide": "Keil MDK",
+   "pack": "STM32F0xx_DFP",
+   "aliases": [
+    "stm32f030",
+    "f030",
+    "f4p6",
+    "stm32f0"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32f030f4.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stm32h743",
+   "name": "STM32H743VIT6",
+   "family": "STM32H7",
+   "core": "Cortex-M7",
+   "ide": "Keil MDK",
+   "pack": "STM32H7xx_DFP",
+   "aliases": [
+    "stm32h743",
+    "h743",
+    "stm32h743vit6",
+    "h743vit6",
+    "stm32h7"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743vi.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 ST 数据手册 DS12110、参考手册 RM0433 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "stm32g030",
+   "name": "STM32G030F6P6 / C8T6",
+   "family": "STM32G0",
+   "core": "Cortex-M0+",
+   "ide": "Keil MDK",
+   "pack": "STM32G0xx_DFP",
+   "aliases": [
+    "stm32g030",
+    "g030",
+    "stm32g030f6",
+    "stm32g030c8",
+    "g030f6p6",
+    "g030c8t6"
+   ],
+   "doc": "https://www.st.com/en/microcontrollers-microprocessors/stm32g030f6.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 ST 数据手册 DS12991、参考手册 RM0454 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "gd32f103",
+   "name": "GD32F103C8T6",
+   "family": "GD32F1",
+   "core": "Cortex-M3",
+   "ide": "Keil MDK",
+   "pack": "GD32F10x_DFP",
+   "aliases": [
+    "gd32f103",
+    "gd32",
+    "gd32f1"
+   ],
+   "doc": "https://www.gigadevice.com.cn/product/mcu/mainstream-mcus/gd32f1-series",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "ch32v003",
+   "name": "CH32V003F4P6",
+   "family": "CH32V",
+   "core": "RISC-V",
+   "ide": "MounRiver Studio",
+   "pack": "",
+   "aliases": [
+    "ch32v003",
+    "ch32v0"
+   ],
+   "doc": "https://www.wch.cn/products/CH32V003.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "ch32v203",
+   "name": "CH32V203C8T6",
+   "family": "CH32V",
+   "core": "RISC-V",
+   "ide": "MounRiver Studio",
+   "pack": "",
+   "aliases": [
+    "ch32v203",
+    "ch32v2",
+    "ch32v103",
+    "ch32"
+   ],
+   "doc": "https://www.wch.cn/products/CH32V203.html",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stc89c52",
+   "name": "STC89C52RC / AT89C52",
+   "family": "8051",
+   "core": "8051 (12T)",
+   "ide": "Keil C51",
+   "pack": "",
+   "aliases": [
+    "stc89c52",
+    "89c52",
+    "89c51",
+    "at89c52",
+    "at89s52",
+    "stc89c51",
+    "51单片机",
+    "8051",
+    "c51",
+    "reg52"
+   ],
+   "doc": "https://www.stcmcudata.com/",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stc8h",
+   "name": "STC8H 系列",
+   "family": "8051",
+   "core": "8051 (1T)",
+   "ide": "Keil C51",
+   "pack": "",
+   "aliases": [
+    "stc8h",
+    "stc8h1k08",
+    "stc8h8k64u"
+   ],
+   "doc": "https://www.stcmcudata.com/",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "stc12c5a60s2",
+   "name": "STC12C5A60S2",
+   "family": "8051",
+   "core": "8051 (1T)",
+   "ide": "Keil C51",
+   "pack": "",
+   "aliases": [
+    "stc12c5a60s2",
+    "stc12c5a",
+    "stc12",
+    "12c5a60s2",
+    "stc12le5a60s2"
+   ],
+   "doc": "https://www.stcmcudata.com/",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 STC12C5AxxS2 系列器件手册 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "stc15f2k60s2",
+   "name": "STC15F2K60S2（STC15 系列）",
+   "family": "8051",
+   "core": "8051 (1T)",
+   "ide": "Keil C51",
+   "pack": "",
+   "aliases": [
+    "stc15f2k60s2",
+    "stc15",
+    "15f2k60s2",
+    "stc15w",
+    "stc15l2k60s2"
+   ],
+   "doc": "https://www.stcmcudata.com/",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 STC15 系列器件手册 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "stc8a8k64",
+   "name": "STC8A8K64S4A12（STC8A 系列）",
+   "family": "8051",
+   "core": "8051 (1T)",
+   "ide": "Keil C51",
+   "pack": "",
+   "aliases": [
+    "stc8a8k64s4a12",
+    "stc8a",
+    "stc8a8k64",
+    "stc8a8k"
+   ],
+   "doc": "https://www.stcmcudata.com/",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 STC8A 系列技术参考手册 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "atmega328p",
+   "name": "ATmega328P（Arduino Uno / Nano）",
+   "family": "AVR",
+   "core": "AVR",
+   "ide": "Arduino IDE",
+   "pack": "",
+   "aliases": [
+    "atmega328p",
+    "atmega328",
+    "arduino uno",
+    "uno",
+    "nano",
+    "arduino nano",
+    "arduino"
+   ],
+   "doc": "https://www.microchip.com/en-us/product/ATmega328P",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "atmega2560",
+   "name": "ATmega2560（Arduino Mega）",
+   "family": "AVR",
+   "core": "AVR",
+   "ide": "Arduino IDE",
+   "pack": "",
+   "aliases": [
+    "atmega2560",
+    "mega2560",
+    "arduino mega",
+    "mega"
+   ],
+   "doc": "https://www.microchip.com/en-us/product/ATmega2560",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "esp32",
+   "name": "ESP32（WROOM-32）",
+   "family": "ESP32",
+   "core": "Xtensa LX6",
+   "ide": "Arduino IDE / ESP-IDF",
+   "pack": "",
+   "aliases": [
+    "esp32",
+    "esp-wroom-32",
+    "esp32-wroom",
+    "nodemcu-32s",
+    "esp32 devkit",
+    "esp32dev"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "esp32s3",
+   "name": "ESP32-S3",
+   "family": "ESP32",
+   "core": "Xtensa LX7",
+   "ide": "Arduino IDE / ESP-IDF",
+   "pack": "",
+   "aliases": [
+    "esp32-s3",
+    "esp32s3",
+    "s3"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "esp32c3",
+   "name": "ESP32-C3",
+   "family": "ESP32",
+   "core": "RISC-V",
+   "ide": "Arduino IDE / ESP-IDF",
+   "pack": "",
+   "aliases": [
+    "esp32-c3",
+    "esp32c3",
+    "c3",
+    "supermini"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "esp32s2",
+   "name": "ESP32-S2",
+   "family": "ESP32",
+   "core": "Xtensa LX7（单核）",
+   "ide": "Arduino IDE / ESP-IDF",
+   "pack": "",
+   "aliases": [
+    "esp32-s2",
+    "esp32s2",
+    "s2 mini",
+    "esp32-s2-saola"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 乐鑫 ESP32-S2 技术规格书 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "esp32c6",
+   "name": "ESP32-C6",
+   "family": "ESP32",
+   "core": "RISC-V",
+   "ide": "ESP-IDF 5.1+ / Arduino 3.x",
+   "pack": "",
+   "aliases": [
+    "esp32-c6",
+    "esp32c6",
+    "c6"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 乐鑫 ESP32-C6 技术规格书 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "esp32cam",
+   "name": "ESP32-CAM（AI-Thinker）",
+   "family": "ESP32",
+   "core": "Xtensa LX6",
+   "ide": "Arduino IDE / ESP-IDF",
+   "pack": "",
+   "aliases": [
+    "esp32-cam",
+    "esp32cam",
+    "ai-thinker",
+    "ai thinker",
+    "ov2640"
+   ],
+   "doc": "https://docs.ai-thinker.com/",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 乐鑫 ESP32 技术规格书、安信可 ESP32-CAM 规格书 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "esp32wrover",
+   "name": "ESP32-WROVER（带 PSRAM）",
+   "family": "ESP32",
+   "core": "Xtensa LX6",
+   "ide": "Arduino IDE / ESP-IDF",
+   "pack": "",
+   "aliases": [
+    "esp32-wrover",
+    "wrover",
+    "esp32 wrover",
+    "esp32-wrover-e",
+    "psram"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据 乐鑫 ESP32-WROVER-E 技术规格书 整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方资料为准。",
+    "at": "2026-11-29"
+   }
+  },
+  {
+   "id": "esp8266",
+   "name": "ESP8266（NodeMCU / ESP-01S）",
+   "family": "ESP8266",
+   "core": "Tensilica L106",
+   "ide": "Arduino IDE",
+   "pack": "",
+   "aliases": [
+    "esp8266",
+    "nodemcu",
+    "esp-01",
+    "esp-01s",
+    "esp01",
+    "esp-12f",
+    "esp12"
+   ],
+   "doc": "https://www.espressif.com.cn/zh-hans/support/documents/technical-documents",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "rp2040",
+   "name": "RP2040（树莓派 Pico）",
+   "family": "RP2040",
+   "core": "Cortex-M0+",
+   "ide": "Pico SDK / Arduino / MicroPython",
+   "pack": "",
+   "aliases": [
+    "rp2040",
+    "pico",
+    "raspberry pi pico",
+    "pico w"
+   ],
+   "doc": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "nrf52840",
+   "name": "nRF52840",
+   "family": "nRF52",
+   "core": "Cortex-M4F",
+   "ide": "nRF Connect SDK",
+   "pack": "nRF_DeviceFamilyPack",
+   "aliases": [
+    "nrf52840",
+    "nrf52",
+    "nrf52832"
+   ],
+   "doc": "https://www.nordicsemi.com/Products/nRF52840",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  },
+  {
+   "id": "msp430g2553",
+   "name": "MSP430G2553",
+   "family": "MSP430",
+   "core": "MSP430",
+   "ide": "CCS",
+   "pack": "",
+   "aliases": [
+    "msp430",
+    "msp430g2553",
+    "launchpad",
+    "g2553"
+   ],
+   "doc": "https://www.ti.com/product/MSP430G2553",
+   "verify": {
+    "level": "unreviewed",
+    "note": "由 ZCraft 开发者根据公开资料整理，尚未逐项与官方数据手册核对；引脚、寄存器、电气参数请以官方数据手册为准。"
+   }
+  }
+ ]
+}
